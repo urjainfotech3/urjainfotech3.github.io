@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bolo English</title>
+<style>
+:root{--bg:#fff8ee;--card:#fff;--ink:#222;--mute:#6b6b6b;--a:#e8590c;--g:#2b8a3e;--r:#c92a2a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif}
+main{max-width:520px;margin:auto;padding:16px}
+h1{margin:4px 0;font-size:24px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 2px 8px #0001}
+button{font:inherit;border:0;border-radius:12px;padding:12px 16px;margin:6px 6px 0 0;background:#f1ebe2;color:var(--ink)}
+button.main{background:var(--a);color:#fff;width:100%}
+button.item{display:block;width:100%;text-align:left;background:var(--card);box-shadow:0 2px 8px #0001}
+input{font:inherit;width:100%;padding:12px;border:1px solid #ccc;border-radius:12px;margin-top:8px}
+.big{font-size:21px;font-weight:600}
+.mute{color:var(--mute);font-size:15px}
+.ok{color:var(--g);font-weight:600}.no{color:var(--r);text-decoration:underline}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const LESSONS=[
+{t:"પોતાનો પરિચય · Introduce yourself",
+ say:["My name is Ravi and I am from Gujarat.","I have been working here for two years.","In my free time, I like to watch cricket."],
+ tr:[["હું રાજકોટમાં રહું છું.",["I live in Rajkot","I stay in Rajkot"]],["તમને મળીને આનંદ થયો.",["Nice to meet you","It is nice to meet you","Glad to meet you","Pleased to meet you"]],["હું અંગ્રેજી બોલવાનું શીખી રહ્યો છું.",["I am learning to speak English","I am learning to speak in English","I am learning spoken English"]]],
+ ask:["Tell me about yourself.","What do you do?","What do you like to do on Sunday?"],
+ sample:["I am Ravi. I am from Surat and I run a small shop.","I work in a private company.","On Sunday, I usually spend time with my family."]},
+{t:"દુકાન પર · At a shop",
+ say:["How much does this cost?","Can you show me another colour?","Can I pay online?"],
+ tr:[["મને આ નથી જોઈતું.",["I do not want this","I don't want this"]],["થોડું ઓછું કરો ને.",["Please reduce the price a little","Can you reduce the price a little","Can you give me a discount","Please give me some discount"]],["મને બિલ આપો.",["Please give me the bill","Give me the bill please","Can I have the bill","Can I get the bill"]]],
+ ask:["Hello, how can I help you?","Which size do you need?","How would you like to pay?"],
+ sample:["I am looking for a shirt.","I need a medium size, please.","I will pay by UPI."]},
+{t:"ફોન પર · On a phone call",
+ say:["May I speak to Mr. Shah, please?","Could you please repeat that?","I will call you back in ten minutes."],
+ tr:[["તમારો અવાજ સંભળાતો નથી.",["I cannot hear you","I can't hear you","I am not able to hear you"]],["હું અત્યારે વ્યસ્ત છું.",["I am busy right now","I am busy now","I'm busy at the moment"]],["કૃપા કરીને ધીમે બોલો.",["Please speak slowly","Could you speak slowly please","Can you please speak slowly"]]],
+ ask:["Hello, who is speaking?","He is not here. Can I take a message?","When should he call you?"],
+ sample:["This is Ravi speaking.","Yes, please tell him that Ravi called.","Please ask him to call me after five o'clock."]},
+{t:"ઇન્ટરવ્યૂ · Job interview",
+ say:["Thank you for giving me this opportunity.","I am a quick learner and a hard worker.","I can join from next Monday."],
+ tr:[["મને બે વર્ષનો અનુભવ છે.",["I have two years of experience","I have 2 years of experience","I have two years experience"]],["હું ટીમ સાથે સારી રીતે કામ કરી શકું છું.",["I can work well with a team","I can work well in a team"]],["મને આ નોકરીમાં રસ છે.",["I am interested in this job","I'm interested in this job"]]],
+ ask:["Why do you want this job?","What is your biggest strength?","Do you have any questions for us?"],
+ sample:["I want to learn and grow with your company.","My biggest strength is that I finish my work on time.","Yes. What are the working hours?"]},
+{t:"બસ સ્ટેન્ડ · At the bus stand",
+ say:["Which bus goes to Ahmedabad?","What time does the next bus leave?","Is this seat taken?"],
+ tr:[["ટિકિટ કેટલાની છે?",["How much is the ticket","What is the ticket price","What is the price of the ticket"]],["મારે અહીં ઉતરવું છે.",["I want to get down here","I want to get off here","I have to get down here","I need to get off here"]],["બસ મોડી છે.",["The bus is late","The bus is running late"]]],
+ ask:["Where do you want to go?","How often do you travel by bus?","Excuse me, can you tell me the way to the station?"],
+ sample:["I want to go to Vadodara.","I travel by bus two or three times a week.","Sure. Go straight and turn left at the signal."]},
+{t:"ડૉક્ટર પાસે · At the doctor",
+ say:["I have had a fever since yesterday.","How many times should I take this medicine?","Do I need to do any test?"],
+ tr:[["મને માથું દુખે છે.",["I have a headache","My head is paining","My head hurts"]],["મને રાત્રે ઊંઘ નથી આવતી.",["I cannot sleep at night","I am not able to sleep at night"]],["મારે ફરી ક્યારે આવવું?",["When should I come again","When should I visit again","When do I need to come again"]]],
+ ask:["What is the problem?","Since when do you have this problem?","Are you taking any medicine?"],
+ sample:["I have a cough and a sore throat.","I have had it for three days.","No, I am not taking any medicine right now."]},
+{t:"બેંકમાં · At the bank",
+ say:["I want to open a savings account.","Which documents are required?","Where should I sign?"],
+ tr:[["મારું કાર્ડ ખોવાઈ ગયું છે.",["I have lost my card","I lost my card","My card is lost"]],["મારે પૈસા જમા કરાવવા છે.",["I want to deposit money","I want to deposit some money","I would like to deposit money"]],["કૃપા કરીને મને મદદ કરો.",["Please help me","Can you help me please","Could you please help me"]]],
+ ask:["How can I help you today?","Do you have an identity proof with you?","Is there anything else you need?"],
+ sample:["I want to update my mobile number.","Yes, I have brought it with me.","No, thank you for your help."]},
+{t:"ઑફિસમાં · At the office",
+ say:["Good morning, how are you today?","I will finish this work by evening.","Can we discuss this after lunch?"],
+ tr:[["મને આજે રજા જોઈએ છે.",["I need leave today","I want leave today","I need a leave today","I need a day off today"]],["મને સમજાયું નહીં.",["I did not understand","I did not get it","I do not understand"]],["હું થોડો મોડો આવીશ.",["I will be a little late","I will come a little late","I will be slightly late"]]],
+ ask:["Is your work complete?","Why were you late yesterday?","Can you explain your work to me?"],
+ sample:["Almost. I will send it in one hour.","I am sorry, I was stuck in traffic.","Sure. I handle the daily orders and reply to customers."]},
+{t:"રોજની વાતચીત · Daily conversation",
+ say:["What are you doing this evening?","It is very hot today.","Let us meet again soon."],
+ tr:[["તમે જમ્યા?",["Did you eat","Have you eaten","Did you have your food","Have you had your meal"]],["ઘણા દિવસે મળ્યા.",["Long time no see","We are meeting after a long time","It has been a long time"]],["કાલે મળીએ.",["See you tomorrow","Let us meet tomorrow","We will meet tomorrow"]]],
+ ask:["How was your day?","What did you eat today?","What are your plans for tomorrow?"],
+ sample:["My day was good but a little busy.","I had roti, sabzi and rice.","I will go to work and then visit a friend."]}
+];
+const TOPICS=["My family","My village or city","My favourite food","My daily routine","My favourite festival","My work or study","My best friend","A trip I enjoyed","My favourite season","What I want to do next year"];
+const MODES={say:"1. સાંભળો અને બોલો · Listen and repeat",tr:"2. ગુજરાતીથી અંગ્રેજી · Say it in English",ask:"3. વાતચીત · Answer the question"};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const app=document.getElementById("app");
+let L,M,i,rec,timer;
+let done={};try{done=JSON.parse(localStorage.getItem("bolo")||"{}")}catch(e){}
+
+function el(tag,text,cls,fn){const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;if(fn)e.onclick=fn;return e}
+const day=(back=0)=>{const d=new Date();d.setDate(d.getDate()-back);return d.toLocaleDateString("en-CA")};
+let st={last:"",n:0};try{st=JSON.parse(localStorage.getItem("bolo-streak"))||st}catch(e){}
+const streak=()=>st.last===day()||st.last===day(1)?st.n:0;
+function practised(){if(st.last===day())return;st={last:day(),n:streak()+1};try{localStorage.setItem("bolo-streak",JSON.stringify(st))}catch(e){}}
+function stop(){clearInterval(timer);if(rec){rec.onresult=rec.onerror=rec.onend=null;rec.abort();rec=null}if(window.speechSynthesis)speechSynthesis.cancel()}
+function speak(t,rate){if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-IN";u.rate=rate||.95;speechSynthesis.speak(u)}
+const norm=s=>s.toLowerCase().replace(/\bcan't\b/g,"cannot").replace(/\bdon't\b/g,"do not").replace(/\bi'm\b/g,"i am").replace(/\bi'll\b/g,"i will").replace(/\bmr\b\.?/g,"mister").replace(/[^a-z0-9 ]/g,"").split(/\s+/).filter(Boolean);
+// longest common word sequence: which target words were heard, in order
+function match(target,heard){const a=norm(target),b=norm(heard),d=Array.from({length:a.length+1},()=>Array(b.length+1).fill(0));
+ for(let x=a.length-1;x>=0;x--)for(let y=b.length-1;y>=0;y--)d[x][y]=a[x]===b[y]?d[x+1][y+1]+1:Math.max(d[x+1][y],d[x][y+1]);
+ const hit=a.map(()=>false);for(let x=0,y=0;x<a.length&&y<b.length;){if(a[x]===b[y]){hit[x]=true;x++;y++}else if(d[x+1][y]>=d[x][y+1])x++;else y++}
+ return{words:a,hit,score:d[0][0]/Math.max(a.length,b.length,1)}}
+
+function home(){stop();app.replaceChildren(el("h1","🗣️ Bolo English"),el("p","સમજો છો, હવે બોલો!","mute"),el("p","🔥 "+streak()+" દિવસ સળંગ · day streak"+(st.last===day()?" ✅":" · આજે બોલો!")),el("button","⏱️ 1 મિનિટ બોલો · Speak for 1 minute","main",()=>challenge()));
+ LESSONS.forEach((l,n)=>{const c=Object.keys(MODES).filter(m=>done[n+m]).length;app.append(el("button",l.t+"  ("+c+"/3)","item",()=>lesson(n)))})}
+function lesson(n){stop();L=n;app.replaceChildren(el("button","← Back","",home),el("h1",LESSONS[n].t));
+ for(const m in MODES)app.append(el("button",MODES[m]+(done[n+m]?" ✅":""),"item",()=>{M=m;i=0;step()}))}
+
+function step(){stop();const l=LESSONS[L],item=l[M][i];
+ app.replaceChildren(el("button","← Back","",()=>lesson(L)),el("p",(i+1)+" / "+l[M].length,"mute"));
+ const q=el("div","","card"),out=el("div","","card");out.hidden=true;
+ if(M==="say"){q.append(el("div",item,"big"),el("button","🔊 Listen","",()=>speak(item)),el("button","🐢 Slow","",()=>speak(item,.6)))}
+ if(M==="tr"){q.append(el("div","અંગ્રેજીમાં બોલો:","mute"),el("div",item[0],"big"))}
+ if(M==="ask"){q.append(el("div",item,"big"),el("button","🔊 Listen again","",()=>speak(item)),el("div","પોતાના શબ્દોમાં, પૂરા વાક્યમાં જવાબ આપો.","mute"));speak(item)}
+ const mic=el("button","🎤 બોલો · Speak","main",()=>listen(mic,out));
+ app.append(q,mic,out,el("button",M==="ask"?"Show sample answer":"Show answer","",()=>{const a=M==="say"?item:M==="tr"?item[1][0]:l.sample[i];show(out,[el("div",a,"big"),el("button","🔊 Listen","",()=>speak(a))])}),
+  el("button","Next →","",()=>{if(++i<l[M].length)step();else{done[L+M]=1;try{localStorage.setItem("bolo",JSON.stringify(done))}catch(e){}lesson(L)}}));
+ if(!SR){mic.disabled=true;mic.textContent="Mic not supported: say it aloud";}}
+function show(out,nodes){out.hidden=false;out.replaceChildren(...nodes)}
+
+function listen(mic,out){stop();rec=new SR();rec.lang="en-IN";rec.interimResults=false;const start=Date.now();
+ mic.textContent="🔴 Listening… બોલો";
+ const reset=()=>mic.textContent="🎤 ફરી બોલો · Try again";
+ rec.onresult=e=>check(e.results[0][0].transcript,(Date.now()-start)/1000,out);
+ rec.onerror=e=>{const msg={"not-allowed":"Mic permission is off. Allow it in Chrome site settings.","no-speech":"Nothing heard. Try again, a bit louder.","network":"Internet is needed for voice checking."}[e.error]||"Mic error: "+e.error;show(out,[el("div",msg,"no")])};
+ rec.onend=reset;
+ try{rec.start()}catch(e){reset()}}
+
+function check(heard,sec,out){practised();const item=LESSONS[L][M][i],nodes=[el("div","You said:","mute"),el("div",heard,"big")];
+ if(M==="ask"){const n=norm(heard).length;
+  nodes.push(el("p",n+" words"+(n<5?" · હવે લાંબો જવાબ આપી જુઓ. Try a longer sentence.":" · સરસ! Good full answer.")),el("div","Compare with the sample answer. This does not check grammar.","mute"))}
+ else{const targets=M==="say"?[item]:item[1],best=targets.map(t=>match(t,heard)).sort((a,b)=>b.score-a.score)[0];
+  const p=el("p");best.words.forEach((w,k)=>p.append(el("span",w,best.hit[k]?"ok":"no")," "));nodes.push(p);
+  nodes.push(el("div",best.score>=.99?"🎉 શાબાશ! Perfect.":best.score>=.6?"👍 સારું! Say the red words again.":M==="tr"?"Your sentence may also be right. Check the answer below.":"💪 Listen slowly and try again."))}
+ show(out,nodes)}
+function challenge(n){stop();if(n===undefined)n=Math.floor(Date.now()/864e5)%TOPICS.length;
+ const info=el("div","વિષય પર 1 મિનિટ અંગ્રેજીમાં બોલો. ભૂલ થાય તો પણ અટકશો નહીં.","mute"),clock=el("div","60","big"),text=el("div","","card");text.hidden=true;
+ let said=[],left=60,running=false;
+ const btn=el("button","🎤 શરૂ કરો · Start","main",()=>running?finish():begin());
+ const q=el("div","","card");q.append(el("div",TOPICS[n],"big"),info,clock);
+ app.replaceChildren(el("button","← Back","",home),q,btn,text,el("button","બીજો વિષય · Another topic","",()=>challenge((n+1)%TOPICS.length)));
+ if(!SR){btn.disabled=true;btn.textContent="Mic not supported";return}
+ function words(){return norm(said.join(" ")).length}
+ // one phrase per session, restarted until time is up (continuous mode repeats words on Android)
+ function hear(){rec=new SR();rec.lang="en-IN";
+  rec.onresult=e=>{said.push(e.results[0][0].transcript);show(text,[el("div",said.join(". "))])};
+  rec.onerror=e=>{if(e.error!=="no-speech"&&e.error!=="aborted"){finish();info.textContent="Mic problem: "+e.error+". Check internet and mic permission."}};
+  rec.onend=()=>{if(running)hear()};
+  try{rec.start()}catch(e){finish()}}
+ function begin(){stop();said=[];left=60;running=true;clock.textContent=left;text.hidden=true;btn.textContent="⏹️ બંધ કરો · Stop";hear();
+  timer=setInterval(()=>{clock.textContent=--left;if(left<=0)finish()},1000)}
+ function finish(){running=false;stop();btn.textContent="🎤 ફરી કરો · Try again";const w=words();
+  if(w>=10)practised();
+  info.textContent=w+" words in "+(60-left)+" seconds."+(w>=10?" 👏 શાબાશ!":" ઓછામાં ઓછા 10 શબ્દો બોલી જુઓ.")}}
+home();
+</script>
+</body>
+</html>
