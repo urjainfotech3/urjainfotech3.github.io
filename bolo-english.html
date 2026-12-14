@@ -71,6 +71,45 @@ const LESSONS=[
  sample:["My day was good but a little busy.","I had roti, sabzi and rice.","I will go to work and then visit a friend."]}
 ];
 const TOPICS=["My family","My village or city","My favourite food","My daily routine","My favourite festival","My work or study","My best friend","A trip I enjoyed","My favourite season","What I want to do next year"];
+const GU=[
+["મારું નામ રવિ છે અને હું ગુજરાતનો છું.","હું અહીં બે વર્ષથી કામ કરું છું.","ફુરસદના સમયમાં મને ક્રિકેટ જોવું ગમે છે."],
+["તમારા વિશે કહો.","તમે શું કામ કરો છો?","રવિવારે તમને શું કરવું ગમે છે?"],
+["હું રવિ છું. હું સુરતનો છું અને નાની દુકાન ચલાવું છું.","હું ખાનગી કંપનીમાં કામ કરું છું.","રવિવારે હું મોટે ભાગે પરિવાર સાથે સમય વિતાવું છું."],
+["આની કિંમત કેટલી છે?","તમે મને બીજો રંગ બતાવશો?","હું ઑનલાઇન પૈસા ચૂકવી શકું?"],
+["નમસ્તે, હું તમારી શું મદદ કરું?","તમને કઈ સાઇઝ જોઈએ છે?","તમે પૈસા કેવી રીતે ચૂકવશો?"],
+["મને એક શર્ટ જોઈએ છે.","મને મીડિયમ સાઇઝ જોઈએ છે.","હું UPI થી પૈસા આપીશ."],
+["હું શ્રી શાહ સાથે વાત કરી શકું?","તમે ફરીથી કહેશો?","હું તમને દસ મિનિટમાં પાછો ફોન કરીશ."],
+["નમસ્તે, કોણ બોલે છે?","તે અહીં નથી. હું સંદેશો લઈ લઉં?","તે તમને ક્યારે ફોન કરે?"],
+["હું રવિ બોલું છું.","હા, તેમને કહેજો કે રવિનો ફોન હતો.","તેમને કહેજો કે પાંચ વાગ્યા પછી મને ફોન કરે."],
+["મને આ તક આપવા બદલ આભાર.","હું ઝડપથી શીખું છું અને મહેનતુ છું.","હું આવતા સોમવારથી જોડાઈ શકું છું."],
+["તમારે આ નોકરી શા માટે જોઈએ છે?","તમારી સૌથી મોટી ખૂબી કઈ છે?","તમારે અમને કંઈ પૂછવું છે?"],
+["મારે તમારી કંપનીમાં શીખવું અને આગળ વધવું છે.","મારી સૌથી મોટી ખૂબી એ છે કે હું કામ સમયસર પૂરું કરું છું.","હા. કામનો સમય શું છે?"],
+["કઈ બસ અમદાવાદ જાય છે?","આગલી બસ ક્યારે ઊપડશે?","આ સીટ પર કોઈ બેઠું છે?"],
+["તમારે ક્યાં જવું છે?","તમે કેટલી વાર બસમાં મુસાફરી કરો છો?","માફ કરજો, સ્ટેશન જવાનો રસ્તો બતાવશો?"],
+["મારે વડોદરા જવું છે.","હું અઠવાડિયામાં બે-ત્રણ વાર બસમાં જાઉં છું.","ચોક્કસ. સીધા જાઓ અને સિગ્નલથી ડાબે વળો."],
+["મને ગઈકાલથી તાવ છે.","મારે આ દવા કેટલી વાર લેવી?","મારે કોઈ ટેસ્ટ કરાવવો પડશે?"],
+["શું તકલીફ છે?","તમને આ તકલીફ ક્યારથી છે?","તમે કોઈ દવા લો છો?"],
+["મને ઉધરસ છે અને ગળું દુખે છે.","મને આ ત્રણ દિવસથી છે.","ના, અત્યારે હું કોઈ દવા નથી લેતો."],
+["મારે બચત ખાતું ખોલાવવું છે.","કયા કાગળો જોઈશે?","મારે ક્યાં સહી કરવાની?"],
+["આજે હું તમારી શું મદદ કરું?","તમારી પાસે ઓળખનો પુરાવો છે?","તમારે બીજું કંઈ જોઈએ છે?"],
+["મારે મારો મોબાઇલ નંબર બદલાવવો છે.","હા, હું સાથે લાવ્યો છું.","ના, તમારી મદદ બદલ આભાર."],
+["સુપ્રભાત, આજે તમે કેમ છો?","હું આ કામ સાંજ સુધીમાં પૂરું કરીશ.","આપણે જમ્યા પછી આની ચર્ચા કરીએ?"],
+["તમારું કામ પૂરું થયું?","તમે ગઈકાલે મોડા કેમ આવ્યા?","તમે મને તમારું કામ સમજાવશો?"],
+["લગભગ. હું એક કલાકમાં મોકલી આપીશ.","માફ કરજો, હું ટ્રાફિકમાં ફસાઈ ગયો હતો.","ચોક્કસ. હું રોજના ઑર્ડર સંભાળું છું અને ગ્રાહકોને જવાબ આપું છું."],
+["તમે આજે સાંજે શું કરો છો?","આજે બહુ ગરમી છે.","ચાલો, જલદી ફરી મળીએ."],
+["તમારો દિવસ કેવો રહ્યો?","તમે આજે શું જમ્યા?","કાલનો તમારો શું પ્લાન છે?"],
+["મારો દિવસ સારો રહ્યો પણ થોડું કામ વધારે હતું.","મેં રોટલી, શાક અને ભાત ખાધા.","હું કામે જઈશ અને પછી એક મિત્રને મળવા જઈશ."]
+];
+const PRON={working:"વર્કિંગ",cricket:"ક્રિકેટ",usually:"યુઝ્યુઅલી",family:"ફૅમિલી",company:"કંપની",another:"અનધર",colour:"કલર",medium:"મીડિયમ",repeat:"રિપીટ",message:"મેસેજ",opportunity:"ઑપર્ચ્યુનિટી",learner:"લર્નર",experience:"એક્સપિરિયન્સ",interested:"ઇન્ટરેસ્ટેડ",strength:"સ્ટ્રેન્થ",schedule:"શેડ્યૂલ",medicine:"મેડિસિન",yesterday:"યસ્ટરડે",headache:"હેડેક",throat:"થ્રોટ",account:"અકાઉન્ટ",documents:"ડૉક્યુમેન્ટ્સ",required:"રિક્વાયર્ડ",sign:"સાઇન",deposit:"ડિપૉઝિટ",identity:"આઇડેન્ટિટી",discuss:"ડિસ્કસ",explain:"એક્સપ્લેઇન",customers:"કસ્ટમર્સ",vegetable:"વેજિટેબલ",receipt:"રિસીટ",brought:"બ્રૉટ",traffic:"ટ્રાફિક",straight:"સ્ટ્રેટ",through:"થ્રૂ"};
+const gu=(mode,l,k)=>GU[l*3+["say","ask","sample"].indexOf(mode)][k];
+// meaning and pronunciation of an English sentence
+function help(t,meaning){const box=el("div");if(meaning)box.append(el("div",meaning,"mute"));
+ const w=norm(t).filter(x=>PRON[x]);if(w.length)box.append(el("div","ઉચ્ચાર: "+w.map(x=>x+" = "+PRON[x]).join(", "),"mute"));return box}
+let wrong={};try{wrong=JSON.parse(localStorage.getItem("bolo-wrong")||"{}")}catch(e){}
+const saveWrong=()=>{try{localStorage.setItem("bolo-wrong",JSON.stringify(wrong))}catch(e){}};
+let queue=null;
+function review(){queue=Object.keys(wrong);nextReview()}
+function nextReview(){const k=queue&&queue.shift();if(!k)return home();[L,M,i]=k.split("|");L=+L;i=+i;step()}
 const MODES={say:"1. સાંભળો અને બોલો · Listen and repeat",tr:"2. ગુજરાતીથી અંગ્રેજી · Say it in English",ask:"3. વાતચીત · Answer the question"};
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 const app=document.getElementById("app");
@@ -91,20 +130,21 @@ function match(target,heard){const a=norm(target),b=norm(heard),d=Array.from({le
  const hit=a.map(()=>false);for(let x=0,y=0;x<a.length&&y<b.length;){if(a[x]===b[y]){hit[x]=true;x++;y++}else if(d[x+1][y]>=d[x][y+1])x++;else y++}
  return{words:a,hit,score:d[0][0]/Math.max(a.length,b.length,1)}}
 
-function home(){stop();app.replaceChildren(el("h1","🗣️ Bolo English"),el("p","સમજો છો, હવે બોલો!","mute"),el("p","🔥 "+streak()+" દિવસ સળંગ · day streak"+(st.last===day()?" ✅":" · આજે બોલો!")),el("button","⏱️ 1 મિનિટ બોલો · Speak for 1 minute","main",()=>challenge()));
+function home(){stop();queue=null;app.replaceChildren(el("h1","🗣️ Bolo English"),el("p","સમજો છો, હવે બોલો!","mute"),el("p","🔥 "+streak()+" દિવસ સળંગ · day streak"+(st.last===day()?" ✅":" · આજે બોલો!")),el("button","⏱️ 1 મિનિટ બોલો · Speak for 1 minute","main",()=>challenge()));
+ const c=Object.keys(wrong).length;if(c)app.append(el("button","🔁 મારી ભૂલો સુધારો · Practise my mistakes ("+c+")","item",review));
  LESSONS.forEach((l,n)=>{const c=Object.keys(MODES).filter(m=>done[n+m]).length;app.append(el("button",l.t+"  ("+c+"/3)","item",()=>lesson(n)))})}
-function lesson(n){stop();L=n;app.replaceChildren(el("button","← Back","",home),el("h1",LESSONS[n].t));
+function lesson(n){stop();queue=null;L=n;app.replaceChildren(el("button","← Back","",home),el("h1",LESSONS[n].t));
  for(const m in MODES)app.append(el("button",MODES[m]+(done[n+m]?" ✅":""),"item",()=>{M=m;i=0;step()}))}
 
 function step(){stop();const l=LESSONS[L],item=l[M][i];
- app.replaceChildren(el("button","← Back","",()=>lesson(L)),el("p",(i+1)+" / "+l[M].length,"mute"));
+ app.replaceChildren(el("button","← Back","",()=>queue?home():lesson(L)),el("p",queue?"🔁 ભૂલ સુધારો · "+(queue.length+1)+" left":(i+1)+" / "+l[M].length,"mute"));
  const q=el("div","","card"),out=el("div","","card");out.hidden=true;
- if(M==="say"){q.append(el("div",item,"big"),el("button","🔊 Listen","",()=>speak(item)),el("button","🐢 Slow","",()=>speak(item,.6)))}
+ if(M==="say"){q.append(el("div",item,"big"),help(item,gu("say",L,i)),el("button","🔊 Listen","",()=>speak(item)),el("button","🐢 Slow","",()=>speak(item,.6)))}
  if(M==="tr"){q.append(el("div","અંગ્રેજીમાં બોલો:","mute"),el("div",item[0],"big"))}
- if(M==="ask"){q.append(el("div",item,"big"),el("button","🔊 Listen again","",()=>speak(item)),el("div","પોતાના શબ્દોમાં, પૂરા વાક્યમાં જવાબ આપો.","mute"));speak(item)}
+ if(M==="ask"){q.append(el("div",item,"big"),help(item,gu("ask",L,i)),el("button","🔊 Listen again","",()=>speak(item)),el("div","પોતાના શબ્દોમાં, પૂરા વાક્યમાં જવાબ આપો.","mute"));speak(item)}
  const mic=el("button","🎤 બોલો · Speak","main",()=>listen(mic,out));
- app.append(q,mic,out,el("button",M==="ask"?"Show sample answer":"Show answer","",()=>{const a=M==="say"?item:M==="tr"?item[1][0]:l.sample[i];show(out,[el("div",a,"big"),el("button","🔊 Listen","",()=>speak(a))])}),
-  el("button","Next →","",()=>{if(++i<l[M].length)step();else{done[L+M]=1;try{localStorage.setItem("bolo",JSON.stringify(done))}catch(e){}lesson(L)}}));
+ app.append(q,mic,out,el("button",M==="ask"?"Show sample answer":"Show answer","",()=>{const a=M==="say"?item:M==="tr"?item[1][0]:l.sample[i];show(out,[el("div",a,"big"),help(a,M==="say"?gu("say",L,i):M==="ask"?gu("sample",L,i):item[0]),el("button","🔊 Listen","",()=>speak(a))])}),
+  el("button","Next →","",()=>{if(queue)return nextReview();if(++i<l[M].length)step();else{done[L+M]=1;try{localStorage.setItem("bolo",JSON.stringify(done))}catch(e){}lesson(L)}}));
  if(!SR){mic.disabled=true;mic.textContent="Mic not supported: say it aloud";}}
 function show(out,nodes){out.hidden=false;out.replaceChildren(...nodes)}
 
@@ -121,7 +161,12 @@ function check(heard,sec,out){practised();const item=LESSONS[L][M][i],nodes=[el(
   nodes.push(el("p",n+" words"+(n<5?" · હવે લાંબો જવાબ આપી જુઓ. Try a longer sentence.":" · સરસ! Good full answer.")),el("div","Compare with the sample answer. This does not check grammar.","mute"))}
  else{const targets=M==="say"?[item]:item[1],best=targets.map(t=>match(t,heard)).sort((a,b)=>b.score-a.score)[0];
   const p=el("p");best.words.forEach((w,k)=>p.append(el("span",w,best.hit[k]?"ok":"no")," "));nodes.push(p);
-  nodes.push(el("div",best.score>=.99?"🎉 શાબાશ! Perfect.":best.score>=.6?"👍 સારું! Say the red words again.":M==="tr"?"Your sentence may also be right. Check the answer below.":"💪 Listen slowly and try again."))}
+  nodes.push(el("div",best.score>=.99?(wrong[L+"|"+M+"|"+i]?"🎉 શાબાશ! ભૂલ સુધરી ગઈ.":"🎉 શાબાશ! Perfect."):best.score>=.6?"👍 સારું! Say the red words again.":M==="tr"?"Your sentence may also be right. Check the answer below.":"💪 Listen slowly and try again."));
+  const k=L+"|"+M+"|"+i;
+  if(best.score>=.99)delete wrong[k];else{wrong[k]=1;
+   nodes.push(el("div","🔁 'My mistakes' માં સાચવ્યું.","mute"),el("button","મારું વાક્ય સાચું હતું · Remove","",e=>{delete wrong[k];saveWrong();e.target.disabled=true}));
+   const h=best.words.filter((w,n)=>!best.hit[n]&&PRON[w]);if(h.length)nodes.push(help(h.join(" ")))}
+  saveWrong()}
  show(out,nodes)}
 function challenge(n){stop();if(n===undefined)n=Math.floor(Date.now()/864e5)%TOPICS.length;
  const info=el("div","વિષય પર 1 મિનિટ અંગ્રેજીમાં બોલો. ભૂલ થાય તો પણ અટકશો નહીં.","mute"),clock=el("div","60","big"),text=el("div","","card");text.hidden=true;
