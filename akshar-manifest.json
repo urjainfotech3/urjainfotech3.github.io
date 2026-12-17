@@ -1,0 +1,17 @@
+{
+  "name": "મારા અક્ષર",
+  "short_name": "મારા અક્ષર",
+  "description": "ગુજરાતી અક્ષર અને બારાખડી શીખો",
+  "lang": "gu",
+  "start_url": "gujarati-akshar.html",
+  "scope": "gujarati-akshar.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fff3c4",
+  "theme_color": "#d6336c",
+  "icons": [
+    {"src": "akshar-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "akshar-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "akshar-icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
