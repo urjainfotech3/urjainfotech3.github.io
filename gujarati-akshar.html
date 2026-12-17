@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>મારા અક્ષર</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+body{margin:0;min-height:100vh;background:linear-gradient(160deg,#ffe0f0,#fff3c4 45%,#d5f3ff) fixed;color:#2b2b2b;font:20px/1.4 system-ui,"Noto Sans Gujarati",sans-serif;text-align:center;overflow-x:hidden}
+main{max-width:520px;margin:auto;padding:12px}
+h1{margin:4px 0;font-size:36px;color:#d6336c;text-shadow:2px 2px 0 #fff}
+h2{margin:6px 0;font-size:24px;color:#5f3dc4}
+button{font:inherit;border:0;border-radius:20px;padding:14px 18px;color:#2b2b2b;box-shadow:0 5px 0 #0003;cursor:pointer}
+button:active{transform:translateY(4px);box-shadow:0 1px 0 #0003}
+.bar{text-align:left}
+.small{padding:8px 14px;margin:4px;font-size:24px;background:#fff}
+/* home */
+.mascot{font-size:90px;display:inline-block;animation:wiggle 2s ease-in-out infinite}
+.bubble{background:#fff;border-radius:20px;padding:8px 16px;margin:4px auto 8px;display:inline-block;box-shadow:0 3px 0 #0002;font-size:20px}
+.stars{font-size:26px;margin:6px 0 10px;font-weight:700;color:#e67700}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+.mbtn{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 4px;font-size:21px;font-weight:700;animation:pop .5s backwards}
+.mbtn .ic{font-size:50px;line-height:1.1}
+/* letters */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.grid.c3{grid-template-columns:repeat(3,1fr)}
+.tile{font-size:38px;padding:14px 4px;animation:pop .4s backwards}
+.grid.c3 .tile{font-size:60px;padding:22px 4px}
+.card{border-radius:30px;padding:10px 10px 18px;margin:10px 0;box-shadow:0 6px 0 #0002;animation:pop .45s}
+.huge{font-size:150px;line-height:1.15;color:#c2255c;text-shadow:3px 3px 0 #fff;animation:pop .6s}
+.emoji{font-size:96px;line-height:1.1;display:inline-block;animation:bob 1.6s ease-in-out infinite;cursor:pointer}
+.word{font-size:42px;font-weight:700;margin:4px 0 10px;color:#364fc7}
+.row button{margin:6px;font-size:30px;background:#fff}
+.row .go{background:#74c0fc}
+.row .wr{background:#ffd43b;font-size:24px}
+.msg{min-height:44px;font-size:28px;font-weight:700;color:#2b8a3e}
+.dim{opacity:.3;pointer-events:none}
+/* balloons */
+.sky{display:grid;grid-template-columns:1fr 1fr;gap:34px 18px;margin:20px 6px 40px}
+.balloon{position:relative;font-size:56px;font-weight:700;color:#fff;text-shadow:2px 2px 0 #0003;padding:0;height:130px;border-radius:50% 50% 48% 48%/58% 58% 42% 42%;animation:bob 2.2s ease-in-out infinite}
+.balloon::after{content:"";position:absolute;left:50%;bottom:-24px;width:3px;height:26px;background:#868e96}
+.balloon.popped{animation:burst .35s forwards}
+/* trace */
+.cv{width:100%;max-width:400px;aspect-ratio:1;background:#fff;border-radius:24px;border:5px solid #ffa8c9;touch-action:none;box-shadow:0 5px 0 #0002}
+/* stickers */
+.stk{font-size:60px;padding:14px 0;background:#fff;animation:pop .4s backwards}
+.stk.lock{filter:grayscale(1);opacity:.35}
+/* fx */
+.conf{position:fixed;top:-50px;z-index:9;pointer-events:none;animation:fall linear forwards}
+.note{margin-top:22px;font-size:14px;color:#6b6b6b}
+@keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes wiggle{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+@keyframes burst{to{transform:scale(1.9);opacity:0}}
+@keyframes fall{to{transform:translateY(112vh) rotate(540deg)}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+// [letter, word, picture]
+const SWAR=[["અ","અનાનસ","🍍"],["આ","આંબો","🥭"],["ઇ","ઇંડું","🥚"],["ઈ","ઈંટ","🧱"],["ઉ","ઉંદર","🐭"],["ઊ","ઊંટ","🐪"],["એ","એકડો","1️⃣"],["ઐ","ઐરાવત","🐘"],["ઓ","ઓશીકું","🛏️"],["ઔ","ઔષધ","💊"],["અં","અંગૂર","🍇"],["અઃ","",""]];
+const VYAN=[["ક","કબૂતર","🕊️"],["ખ","ખિસકોલી","🐿️"],["ગ","ગાય","🐄"],["ઘ","ઘર","🏠"],["ચ","ચકલી","🐦"],["છ","છત્રી","☂️"],["જ","જહાજ","🚢"],["ઝ","ઝભ્ભો","👕"],["ટ","ટમેટું","🍅"],["ઠ","ઠંડી","❄️"],["ડ","ડોલ","🪣"],["ઢ","ઢોલ","🥁"],["ણ","",""],["ત","તરબૂચ","🍉"],["થ","થાળી","🍽️"],["દ","દડો","⚽"],["ધ","ધનુષ","🏹"],["ન","નળ","🚰"],["પ","પતંગ","🪁"],["ફ","ફળ","🍎"],["બ","બતક","🦆"],["ભ","ભમરો","🐝"],["મ","મગર","🐊"],["ય","યોગ","🧘"],["ર","રમકડું","🧸"],["લ","લીંબુ","🍋"],["વ","વહાણ","⛵"],["શ","શિયાળ","🦊"],["ષ","",""],["સ","સસલું","🐰"],["હ","હાથી","🐘"],["ળ","",""],["ક્ષ","",""],["જ્ઞ","જ્ઞાન","📖"]];
+const ALL=SWAR.concat(VYAN);
+const MATRA=["","ા","િ","ી","ુ","ૂ","ે","ૈ","ો","ૌ","ં","ઃ"];
+const forms=c=>MATRA.map(m=>c+m);
+const STICKERS=["🐶","🐱","🐼","🦁","🐯","🐸","🦄","🐵","🦋","🐠","🐢","🦜"];
+const PRAISE=["શાબાશ! 🎉","વાહ! ખૂબ સરસ! 🌟","બહુ સરસ! 👏","જોરદાર! 💪","ખૂબ સરસ! 😍"];
+const hue=n=>[340,30,50,130,200,270][n%6];
+
+const app=document.getElementById("app");
+let tm,stars=0;try{stars=+localStorage.getItem("akshar-stars")||0}catch(e){}
+function el(tag,text,cls,fn){const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;if(fn)e.onclick=fn;return e}
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const bg=(e,n,l)=>{e.style.background="hsl("+hue(n)+",90%,"+(l||84)+"%)";return e};
+
+// ---- sound (made on the phone, no files) ----
+let ac;
+function tone(f,t,d,type,v){ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+t;o.type=type||"sine";o.frequency.value=f;g.gain.setValueAtTime(v||.2,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g);g.connect(ac.destination);o.start(s);o.stop(s+d)}
+const SFX={ok(){[523,659,784,1047].forEach((f,k)=>tone(f,k*.1,.3))},no(){tone(200,0,.25,"triangle",.25)},pop(){tone(750,0,.07,"square",.12);tone(320,.05,.1,"square",.1)},gift(){[523,659,784,1047,1319,1568].forEach((f,k)=>tone(f,k*.09,.35))}};
+function sfx(n){try{SFX[n]()}catch(e){}}
+function go(){clearTimeout(tm);if(window.speechSynthesis)speechSynthesis.cancel()}
+function say(t){if(!window.speechSynthesis||!t)return;const u=new SpeechSynthesisUtterance(t);u.lang="gu-IN";u.rate=.75;speechSynthesis.speak(u)}
+function sayNow(t){if(window.speechSynthesis)speechSynthesis.cancel();say(t)}
+
+// ---- rewards ----
+function confetti(){const c=["🎉","⭐","✨","🎈","🌟","💖"];for(let k=0;k<22;k++){const s=el("span",pick(c),"conf");s.style.left=Math.random()*95+"%";s.style.fontSize=(20+Math.random()*22)+"px";s.style.animationDuration=(1.6+Math.random()*1.6)+"s";document.body.append(s);setTimeout(()=>s.remove(),3500)}}
+function addStar(){stars++;try{localStorage.setItem("akshar-stars",String(stars))}catch(e){}return stars%5===0&&stars/5<=STICKERS.length}
+// correct answer: sound, confetti, star, message, then next round
+function win(msg,starEl,next){const gift=addStar();sfx(gift?"gift":"ok");confetti();msg.textContent=PRAISE[stars%PRAISE.length]+(gift?"  🎁 નવું સ્ટીકર મળ્યું!":"");starEl.textContent="⭐ "+stars;tm=setTimeout(next,gift?2600:1500)}
+function bar(back){const b=el("div","","bar");b.append(el("button","🏠","small",home));if(back)b.append(el("button","⬅","small",back));return b}
+function grid(items,tap,cls){const g=el("div","","grid "+(cls||""));items.forEach((t,n)=>{const b=el("button",t,"tile",e=>tap(n,e.currentTarget));bg(b,n);b.style.animationDelay=(n%12)*.03+"s";g.append(b)});return g}
+
+// ---- home ----
+function home(){go();const left=5-stars%5;
+ const m=el("div","","menu");
+ [["📖","સ્વર",0,()=>letters(SWAR,"સ્વર")],["🔤","નાની બારાખડી",1,()=>letters(VYAN,"નાની બારાખડી: ક ખ ગ ઘ")],["🎵","મોટી બારાખડી",2,barList],["✏️","લખો",3,()=>trace(0)],["🎈","નાની રમત",4,()=>balloons("akshar")],["🎯","મોટી રમત",5,()=>balloons("bara")],["🖼️","ચિત્ર ઓળખો",0,pic],["🎁","સ્ટીકર",1,stickers]].forEach(([ic,t,n,f],k)=>{
+  const b=el("button","","mbtn",()=>{sfx("pop");f()});b.append(el("span",ic,"ic"),el("span",t));bg(b,n);b.style.animationDelay=k*.06+"s";m.append(b)});
+ const mas=el("div","🦉","mascot",()=>sayNow("નમસ્તે! ચાલો અક્ષર શીખીએ"));
+ app.replaceChildren(el("h1","મારા અક્ષર"),mas,el("div","","") ,el("div","નમસ્તે દોસ્ત! ચાલો શીખીએ!","bubble"),el("div","⭐ "+stars+"   ·   🎁 "+left+" ⭐ પછી સ્ટીકર","stars"),m,
+  el("div","અવાજ ન આવે તો: Phone Settings → Google Text-to-speech → Gujarati ડાઉનલોડ કરો.","note"))}
+
+// ---- learn letters ----
+function letters(list,title){go();app.replaceChildren(bar(),el("h2",title),grid(list.map(x=>x[0]),i=>detail(list,title,i)))}
+function detail(list,title,i){go();const [l,w,e]=list[i],t=w?l+", "+w:l;
+ const card=bg(el("div","","card"),i,88),row=el("div","","row");
+ card.append(el("div",l,"huge"));
+ if(e)card.append(el("div",e,"emoji",()=>{sfx("pop");sayNow(w)}));
+ card.append(el("div",w,"word"));
+ if(i>0)row.append(el("button","◀","",()=>detail(list,title,i-1)));
+ row.append(el("button","🔊","go",()=>sayNow(t)));
+ row.append(el("button","✏️","wr",()=>trace(ALL.findIndex(x=>x[0]===l))));
+ if(i<list.length-1)row.append(el("button","▶","",()=>detail(list,title,i+1)));
+ app.replaceChildren(bar(()=>letters(list,title)),card,row);say(t)}
+
+// ---- barakhadi ----
+function barList(){go();app.replaceChildren(bar(),el("h2","મોટી બારાખડી: કયો અક્ષર?"),grid(VYAN.map(x=>x[0]),i=>bara(i)))}
+function bara(i){go();const c=VYAN[i][0],f=forms(c),row=el("div","","row");
+ if(i>0)row.append(el("button","◀","",()=>bara(i-1)));
+ row.append(el("button","🔊 બધા","go",()=>{go();f.forEach(say)}));
+ if(i<VYAN.length-1)row.append(el("button","▶","",()=>bara(i+1)));
+ app.replaceChildren(bar(barList),el("h2",c+" ની મોટી બારાખડી"),grid(f,n=>{sfx("pop");sayNow(f[n])}),row)}
+
+// ---- write with finger ----
+function trace(i){go();const l=ALL[i][0],cv=document.createElement("canvas");cv.width=cv.height=600;cv.className="cv";
+ const x=cv.getContext("2d");let down=false,h=0,lx=0,ly=0;
+ x.fillStyle="#fff";x.fillRect(0,0,600,600);x.font="bold "+(l.length>1?260:380)+"px sans-serif";x.textAlign="center";x.textBaseline="middle";x.setLineDash([14,14]);x.lineWidth=5;x.strokeStyle="#adb5bd";x.strokeText(l,300,320);
+ const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*600/r.width,(e.clientY-r.top)*600/r.height]};
+ cv.onpointerdown=e=>{down=true;[lx,ly]=pos(e);if(cv.setPointerCapture)cv.setPointerCapture(e.pointerId);e.preventDefault()};
+ cv.onpointermove=e=>{if(!down)return;const[px,py]=pos(e);x.setLineDash([]);x.strokeStyle="hsl("+(h=(h+7)%360)+",90%,55%)";x.lineWidth=28;x.lineCap=x.lineJoin="round";x.beginPath();x.moveTo(lx,ly);x.lineTo(px,py);x.stroke();lx=px;ly=py;e.preventDefault()};
+ cv.onpointerup=cv.onpointercancel=()=>{down=false};
+ const msg=el("div","","msg"),row=el("div","","row"),next=()=>trace((i+1)%ALL.length);
+ row.append(el("button","◀","",()=>trace((i+ALL.length-1)%ALL.length)),el("button","🔊","go",()=>sayNow(l)),el("button","🧽","",()=>trace(i)),el("button","✅","",()=>{msg.textContent=PRAISE[stars%PRAISE.length];const g=addStar();sfx(g?"gift":"ok");confetti();tm=setTimeout(next,g?2200:1200)}),el("button","▶","",next));
+ app.replaceChildren(bar(),el("h2","આંગળીથી લખો: "+l),cv,msg,row);say(l)}
+
+// ---- balloon game ----
+function balloons(kind){go();let locked=false;const msg=el("div","","msg"),starEl=el("div","⭐ "+stars,"stars"),pool=ALL.map(x=>x[0]);
+ function round(){locked=false;let target,opts;
+  if(kind==="bara"){const f=forms(pick(VYAN)[0]);target=pick(f);opts=f.filter(v=>v!==target)}else{target=pick(pool);opts=pool.filter(v=>v!==target)}
+  opts=shuffle(shuffle(opts).slice(0,3).concat(target));msg.textContent="";starEl.textContent="⭐ "+stars;
+  const sky=el("div","","sky");
+  opts.forEach((o,n)=>{const b=el("button",o,"balloon",()=>{if(locked||b.classList.contains("dim"))return;
+    if(o===target){locked=true;b.classList.add("popped");sfx("pop");win(msg,starEl,round)}else{b.classList.add("dim");sfx("no");msg.textContent="🙂 ફરી પ્રયત્ન કરો";sayNow(target)}});
+   bg(b,n+2,62);b.style.animationDelay=(-Math.random()*2)+"s";sky.append(b)});
+  app.replaceChildren(bar(),el("h2","સાંભળો અને સાચો ફુગ્ગો ફોડો"),el("button","🔊","small",()=>sayNow(target)),starEl,msg,sky);sayNow(target)}
+ round()}
+
+// ---- picture quiz ----
+function pic(){go();let locked=false;const msg=el("div","","msg"),starEl=el("div","⭐ "+stars,"stars"),pool=ALL.filter(x=>x[1]&&x[2]);
+ function round(){locked=false;const t=pick(pool),opts=shuffle(shuffle(ALL.map(x=>x[0]).filter(v=>v!==t[0])).slice(0,2).concat(t[0]));msg.textContent="";starEl.textContent="⭐ "+stars;
+  app.replaceChildren(bar(),el("h2","આ ચિત્ર કયા અક્ષરથી શરૂ થાય?"),el("div",t[2],"emoji",()=>{sfx("pop");sayNow(t[1])}),el("div",t[1],"word"),starEl,msg,
+   grid(opts,(n,b)=>{if(locked||b.classList.contains("dim"))return;
+    if(opts[n]===t[0]){locked=true;win(msg,starEl,round)}else{b.classList.add("dim");sfx("no");msg.textContent="🙂 ફરી પ્રયત્ન કરો";sayNow(t[1])}},"c3"));sayNow(t[1])}
+ round()}
+
+// ---- sticker book ----
+function stickers(){go();const got=Math.min(Math.floor(stars/5),STICKERS.length),g=el("div","","grid c3");
+ STICKERS.forEach((s,n)=>{const b=el("button",n<got?s:"❓","stk"+(n<got?"":" lock"),()=>{if(n<got){sfx("ok");confetti()}});b.style.animationDelay=n*.04+"s";g.append(b)});
+ app.replaceChildren(bar(),el("h2","મારા સ્ટીકર  "+got+"/"+STICKERS.length),el("div","⭐ "+stars+"  ·  5 ⭐ = 1 સ્ટીકર","stars"),g)}
+home();
+</script>
+</body>
+</html>
