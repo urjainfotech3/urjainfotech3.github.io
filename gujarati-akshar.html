@@ -51,9 +51,14 @@ button:active{transform:translateY(4px);box-shadow:0 1px 0 #0003}
 .stk.lock{filter:grayscale(1);opacity:.35}
 /* fx */
 .conf{position:fixed;top:-50px;z-index:9;pointer-events:none;animation:fall linear forwards}
+.guide{display:flex;align-items:center;gap:8px;margin:4px 0 6px;text-align:left;cursor:pointer}
+.guide .owl{font-size:52px;line-height:1;flex:none}
+.guide .say{background:#fff;border-radius:18px;padding:8px 12px;font-size:17px;box-shadow:0 3px 0 #0002}
+.talk .owl,.talk .mascot{animation:talk .35s ease-in-out infinite}
 .note{margin-top:22px;font-size:14px;color:#6b6b6b}
 @keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes talk{0%,100%{transform:scale(1)}50%{transform:scale(1.15) rotate(6deg)}}
 @keyframes wiggle{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
 @keyframes burst{to{transform:scale(1.9);opacity:0}}
 @keyframes fall{to{transform:translateY(112vh) rotate(540deg)}}
@@ -85,14 +90,24 @@ function tone(f,t,d,type,v){ac=ac||new(window.AudioContext||window.webkitAudioCo
 const SFX={ok(){[523,659,784,1047].forEach((f,k)=>tone(f,k*.1,.3))},no(){tone(200,0,.25,"triangle",.25)},pop(){tone(750,0,.07,"square",.12);tone(320,.05,.1,"square",.1)},gift(){[523,659,784,1047,1319,1568].forEach((f,k)=>tone(f,k*.09,.35))}};
 function sfx(n){try{SFX[n]()}catch(e){}}
 function go(){clearTimeout(tm);if(window.speechSynthesis)speechSynthesis.cancel()}
-function say(t){if(!window.speechSynthesis||!t)return;const u=new SpeechSynthesisUtterance(t);u.lang="gu-IN";u.rate=.75;speechSynthesis.speak(u)}
-function sayNow(t){if(window.speechSynthesis)speechSynthesis.cancel();say(t)}
+function say(t,p){if(!window.speechSynthesis||!t)return;const u=new SpeechSynthesisUtterance(t);u.lang="gu-IN";u.rate=.75;if(p)u.pitch=p;u.onstart=()=>owlTalk(true);u.onend=u.onerror=()=>owlTalk(false);speechSynthesis.speak(u)}
+function sayNow(t,p){if(window.speechSynthesis)speechSynthesis.cancel();say(t,p)}
+// ---- Chintu the owl: speaks instructions and praise ----
+let touched=false,chintu=true;const told=new Set();try{chintu=localStorage.getItem("akshar-chintu")!=="off"}catch(e){}
+if(document.addEventListener)document.addEventListener("pointerdown",()=>{touched=true},true);
+const owlTalk=on=>document.body.classList.toggle("talk",on);
+const talk=t=>{if(chintu)say(t,1.3)};
+// speaks an instruction once per visit type, only after the first tap (phones block sound before that)
+function auto(text,key){if(chintu&&touched&&key&&!told.has(key)){told.add(key);say(text,1.3)}}
+function guide(text,key){auto(text,key);const g=el("div","","guide",()=>sayNow(text,1.3));g.append(el("span","🦉","owl"),el("span",text,"say"));return g}
+function retry(t){if(window.speechSynthesis)speechSynthesis.cancel();talk("ફરી પ્રયત્ન કરો");say(t)}
+const PRAISE_SAY=["શાબાશ!","વાહ, સરસ!","બહુ સરસ!","જોરદાર!"];
 
 // ---- rewards ----
 function confetti(){const c=["🎉","⭐","✨","🎈","🌟","💖"];for(let k=0;k<22;k++){const s=el("span",pick(c),"conf");s.style.left=Math.random()*95+"%";s.style.fontSize=(20+Math.random()*22)+"px";s.style.animationDuration=(1.6+Math.random()*1.6)+"s";document.body.append(s);setTimeout(()=>s.remove(),3500)}}
 function addStar(){stars++;try{localStorage.setItem("akshar-stars",String(stars))}catch(e){}return stars%5===0&&stars/5<=STICKERS.length}
 // correct answer: sound, confetti, star, message, then next round
-function win(msg,starEl,next){const gift=addStar();sfx(gift?"gift":"ok");confetti();msg.textContent=PRAISE[stars%PRAISE.length]+(gift?"  🎁 નવું સ્ટીકર મળ્યું!":"");starEl.textContent="⭐ "+stars;tm=setTimeout(next,gift?2600:1500)}
+function win(msg,starEl,next){const gift=addStar();sfx(gift?"gift":"ok");confetti();if(window.speechSynthesis)speechSynthesis.cancel();talk(gift?"વાહ! નવું સ્ટીકર મળ્યું!":PRAISE_SAY[stars%PRAISE_SAY.length]);msg.textContent=PRAISE[stars%PRAISE.length]+(gift?"  🎁 નવું સ્ટીકર મળ્યું!":"");starEl.textContent="⭐ "+stars;tm=setTimeout(next,gift?2600:1500)}
 function bar(back){const b=el("div","","bar");b.append(el("button","🏠","small",home));if(back)b.append(el("button","⬅","small",back));return b}
 function grid(items,tap,cls){const g=el("div","","grid "+(cls||""));items.forEach((t,n)=>{const b=el("button",t,"tile",e=>tap(n,e.currentTarget));bg(b,n);b.style.animationDelay=(n%12)*.03+"s";g.append(b)});return g}
 
@@ -101,12 +116,12 @@ function home(){go();const left=5-stars%5;
  const m=el("div","","menu");
  [["📖","સ્વર",0,()=>letters(SWAR,"સ્વર")],["🔤","નાની બારાખડી",1,()=>letters(VYAN,"નાની બારાખડી: ક ખ ગ ઘ")],["🎵","મોટી બારાખડી",2,barList],["✏️","લખો",3,()=>trace(0)],["🎈","નાની રમત",4,()=>balloons("akshar")],["🎯","મોટી રમત",5,()=>balloons("bara")],["🖼️","ચિત્ર ઓળખો",0,pic],["🎁","સ્ટીકર",1,stickers]].forEach(([ic,t,n,f],k)=>{
   const b=el("button","","mbtn",()=>{sfx("pop");f()});b.append(el("span",ic,"ic"),el("span",t));bg(b,n);b.style.animationDelay=k*.06+"s";m.append(b)});
- const mas=el("div","🦉","mascot",()=>sayNow("નમસ્તે! ચાલો અક્ષર શીખીએ"));
- app.replaceChildren(el("h1","મારા અક્ષર"),mas,el("div","","") ,el("div","નમસ્તે દોસ્ત! ચાલો શીખીએ!","bubble"),el("div","⭐ "+stars+"   ·   🎁 "+left+" ⭐ પછી સ્ટીકર","stars"),m,
+ const HI="નમસ્તે દોસ્ત! હું ચિંટુ છું. ચાલો અક્ષર શીખીએ! કોઈ પણ ચિત્ર દબાવો.";auto(HI,"home");const mas=el("div","🦉","mascot",()=>sayNow(HI,1.3));
+ app.replaceChildren(el("h1","મારા અક્ષર"),mas,el("div","","") ,el("div",HI,"bubble",()=>sayNow(HI,1.3)),el("div","⭐ "+stars+"   ·   🎁 "+left+" ⭐ પછી સ્ટીકર","stars"),m,el("button",chintu?"🔊 ચિંટુ બોલે છે":"🔇 ચિંટુ ચૂપ છે","small",()=>{chintu=!chintu;try{localStorage.setItem("akshar-chintu",chintu?"on":"off")}catch(e){}home()}),
   el("div","અવાજ ન આવે તો: Phone Settings → Google Text-to-speech → Gujarati ડાઉનલોડ કરો.","note"))}
 
 // ---- learn letters ----
-function letters(list,title){go();app.replaceChildren(bar(),el("h2",title),grid(list.map(x=>x[0]),i=>detail(list,title,i)))}
+function letters(list,title){go();app.replaceChildren(bar(),el("h2",title),guide("કોઈ પણ અક્ષર દબાવો. હું બોલીશ, તમે મારી સાથે બોલો.","letters"),grid(list.map(x=>x[0]),i=>detail(list,title,i)))}
 function detail(list,title,i){go();const [l,w,e]=list[i],t=w?l+", "+w:l;
  const card=bg(el("div","","card"),i,88),row=el("div","","row");
  card.append(el("div",l,"huge"));
@@ -116,15 +131,15 @@ function detail(list,title,i){go();const [l,w,e]=list[i],t=w?l+", "+w:l;
  row.append(el("button","🔊","go",()=>sayNow(t)));
  row.append(el("button","✏️","wr",()=>trace(ALL.findIndex(x=>x[0]===l))));
  if(i<list.length-1)row.append(el("button","▶","",()=>detail(list,title,i+1)));
- app.replaceChildren(bar(()=>letters(list,title)),card,row);say(t)}
+ app.replaceChildren(bar(()=>letters(list,title)),guide("સાંભળો અને મારી સાથે બોલો. આગળ જવા માટે તીર દબાવો.","detail"),card,row);say(t)}
 
 // ---- barakhadi ----
-function barList(){go();app.replaceChildren(bar(),el("h2","મોટી બારાખડી: કયો અક્ષર?"),grid(VYAN.map(x=>x[0]),i=>bara(i)))}
+function barList(){go();app.replaceChildren(bar(),el("h2","મોટી બારાખડી: કયો અક્ષર?"),guide("એક અક્ષર દબાવો. પછી તેની બારાખડી સાંભળો.","barlist"),grid(VYAN.map(x=>x[0]),i=>bara(i)))}
 function bara(i){go();const c=VYAN[i][0],f=forms(c),row=el("div","","row");
  if(i>0)row.append(el("button","◀","",()=>bara(i-1)));
  row.append(el("button","🔊 બધા","go",()=>{go();f.forEach(say)}));
  if(i<VYAN.length-1)row.append(el("button","▶","",()=>bara(i+1)));
- app.replaceChildren(bar(barList),el("h2",c+" ની મોટી બારાખડી"),grid(f,n=>{sfx("pop");sayNow(f[n])}),row)}
+ app.replaceChildren(bar(barList),el("h2",c+" ની મોટી બારાખડી"),guide("દરેક અક્ષર દબાવો અને સાંભળો. બધા સાંભળવા માટે સ્પીકર દબાવો.","bara"),grid(f,n=>{sfx("pop");sayNow(f[n])}),row)}
 
 // ---- write with finger ----
 function trace(i){go();const l=ALL[i][0],cv=document.createElement("canvas");cv.width=cv.height=600;cv.className="cv";
@@ -136,32 +151,32 @@ function trace(i){go();const l=ALL[i][0],cv=document.createElement("canvas");cv.
  cv.onpointerup=cv.onpointercancel=()=>{down=false};
  const msg=el("div","","msg"),row=el("div","","row"),next=()=>trace((i+1)%ALL.length);
  row.append(el("button","◀","",()=>trace((i+ALL.length-1)%ALL.length)),el("button","🔊","go",()=>sayNow(l)),el("button","🧽","",()=>trace(i)),el("button","✅","",()=>{msg.textContent=PRAISE[stars%PRAISE.length];const g=addStar();sfx(g?"gift":"ok");confetti();tm=setTimeout(next,g?2200:1200)}),el("button","▶","",next));
- app.replaceChildren(bar(),el("h2","આંગળીથી લખો: "+l),cv,msg,row);say(l)}
+ app.replaceChildren(bar(),el("h2","આંગળીથી લખો: "+l),guide("ટપકાંવાળા અક્ષર પર આંગળી ફેરવો. પૂરું થાય એટલે ખરાનું નિશાન દબાવો.","trace"),cv,msg,row);say(l)}
 
 // ---- balloon game ----
 function balloons(kind){go();let locked=false;const msg=el("div","","msg"),starEl=el("div","⭐ "+stars,"stars"),pool=ALL.map(x=>x[0]);
- function round(){locked=false;let target,opts;
+ function round(){locked=false;if(window.speechSynthesis)speechSynthesis.cancel();let target,opts;
   if(kind==="bara"){const f=forms(pick(VYAN)[0]);target=pick(f);opts=f.filter(v=>v!==target)}else{target=pick(pool);opts=pool.filter(v=>v!==target)}
   opts=shuffle(shuffle(opts).slice(0,3).concat(target));msg.textContent="";starEl.textContent="⭐ "+stars;
   const sky=el("div","","sky");
   opts.forEach((o,n)=>{const b=el("button",o,"balloon",()=>{if(locked||b.classList.contains("dim"))return;
-    if(o===target){locked=true;b.classList.add("popped");sfx("pop");win(msg,starEl,round)}else{b.classList.add("dim");sfx("no");msg.textContent="🙂 ફરી પ્રયત્ન કરો";sayNow(target)}});
+    if(o===target){locked=true;b.classList.add("popped");sfx("pop");win(msg,starEl,round)}else{b.classList.add("dim");sfx("no");msg.textContent="🙂 ફરી પ્રયત્ન કરો";retry(target)}});
    bg(b,n+2,62);b.style.animationDelay=(-Math.random()*2)+"s";sky.append(b)});
-  app.replaceChildren(bar(),el("h2","સાંભળો અને સાચો ફુગ્ગો ફોડો"),el("button","🔊","small",()=>sayNow(target)),starEl,msg,sky);sayNow(target)}
+  app.replaceChildren(bar(),el("h2","સાંભળો અને સાચો ફુગ્ગો ફોડો"),guide(kind==="bara"?"ધ્યાનથી સાંભળો. પછી સાચી બારાખડીવાળો ફુગ્ગો દબાવીને ફોડો.":"ધ્યાનથી સાંભળો. પછી સાચો ફુગ્ગો દબાવીને ફોડો.","balloons-"+kind),el("button","🔊","small",()=>sayNow(target)),starEl,msg,sky);say(target)}
  round()}
 
 // ---- picture quiz ----
 function pic(){go();let locked=false;const msg=el("div","","msg"),starEl=el("div","⭐ "+stars,"stars"),pool=ALL.filter(x=>x[1]&&x[2]);
- function round(){locked=false;const t=pick(pool),opts=shuffle(shuffle(ALL.map(x=>x[0]).filter(v=>v!==t[0])).slice(0,2).concat(t[0]));msg.textContent="";starEl.textContent="⭐ "+stars;
-  app.replaceChildren(bar(),el("h2","આ ચિત્ર કયા અક્ષરથી શરૂ થાય?"),el("div",t[2],"emoji",()=>{sfx("pop");sayNow(t[1])}),el("div",t[1],"word"),starEl,msg,
+ function round(){locked=false;if(window.speechSynthesis)speechSynthesis.cancel();const t=pick(pool),opts=shuffle(shuffle(ALL.map(x=>x[0]).filter(v=>v!==t[0])).slice(0,2).concat(t[0]));msg.textContent="";starEl.textContent="⭐ "+stars;
+  app.replaceChildren(bar(),el("h2","આ ચિત્ર કયા અક્ષરથી શરૂ થાય?"),guide("ચિત્ર જુઓ. આ કયા અક્ષરથી શરૂ થાય છે? સાચો અક્ષર દબાવો.","pic"),el("div",t[2],"emoji",()=>{sfx("pop");sayNow(t[1])}),el("div",t[1],"word"),starEl,msg,
    grid(opts,(n,b)=>{if(locked||b.classList.contains("dim"))return;
-    if(opts[n]===t[0]){locked=true;win(msg,starEl,round)}else{b.classList.add("dim");sfx("no");msg.textContent="🙂 ફરી પ્રયત્ન કરો";sayNow(t[1])}},"c3"));sayNow(t[1])}
+    if(opts[n]===t[0]){locked=true;win(msg,starEl,round)}else{b.classList.add("dim");sfx("no");msg.textContent="🙂 ફરી પ્રયત્ન કરો";retry(t[1])}},"c3"));say(t[1])}
  round()}
 
 // ---- sticker book ----
 function stickers(){go();const got=Math.min(Math.floor(stars/5),STICKERS.length),g=el("div","","grid c3");
  STICKERS.forEach((s,n)=>{const b=el("button",n<got?s:"❓","stk"+(n<got?"":" lock"),()=>{if(n<got){sfx("ok");confetti()}});b.style.animationDelay=n*.04+"s";g.append(b)});
- app.replaceChildren(bar(),el("h2","મારા સ્ટીકર  "+got+"/"+STICKERS.length),el("div","⭐ "+stars+"  ·  5 ⭐ = 1 સ્ટીકર","stars"),g)}
+ app.replaceChildren(bar(),el("h2","મારા સ્ટીકર  "+got+"/"+STICKERS.length),guide("તમને મળેલા સ્ટીકર જુઓ. પાંચ તારા મળે તો નવું સ્ટીકર મળશે.","stickers"),el("div","⭐ "+stars+"  ·  5 ⭐ = 1 સ્ટીકર","stars"),g)}
 if(typeof navigator!=="undefined"&&navigator.serviceWorker)navigator.serviceWorker.register("akshar-sw.js",{scope:"gujarati-akshar.html"}).catch(()=>{});
 home();
 </script>
