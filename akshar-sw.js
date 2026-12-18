@@ -1,6 +1,6 @@
 // Saves the app on the phone so it opens without internet.
 // Change the version number when you upload a new gujarati-akshar.html.
-const CACHE = "akshar-v1";
+const CACHE = "akshar-v2";
 const FILES = ["gujarati-akshar.html", "akshar-manifest.json", "akshar-icon-192.png", "akshar-icon-512.png", "akshar-icon-512-maskable.png"];
 
 self.addEventListener("install", e => {
