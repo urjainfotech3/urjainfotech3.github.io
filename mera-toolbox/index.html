@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mera Toolbox – 27 tools and Bill Book in one offline app</title>
+<meta name="description" content="27 everyday tools and a full billing app in one: calculator, EMI, GST, land converter, document scanner, PDF, QR, voice recorder and more. Works offline, no ads, no login.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Urja Infotech">
+<meta property="og:url" content="https://urjainfotech3.github.io/mera-toolbox/">
+<meta property="og:title" content="Mera Toolbox – 27 tools and Bill Book in one offline app">
+<meta property="og:description" content="Calculator, EMI, GST, land converter, scanner, PDF, QR, voice recorder and billing. Works offline, no ads.">
+<meta property="og:image" content="https://urjainfotech3.github.io/mera-toolbox/banner.jpg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://urjainfotech3.github.io/mera-toolbox/">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Noto+Sans:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Gujarati:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f3ec; --surface:#ffffff; --text:#16202b; --muted:#5a6573; --line:#e2ded2;
+  --accent:#3b3fc4; --accent-soft:#e8e9fb; --gold:#b97800; --chip:#fff4d6; --chip-text:#7a4f00;
+  --head:"Poppins",system-ui,sans-serif;
+  --body:"Noto Sans","Noto Sans Gujarati","Noto Sans Devanagari",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1517; --surface:#162124; --text:#eef3f1; --muted:#9db0ad; --line:#26363a;
+    --accent:#a9b1ff; --accent-soft:#23264d; --gold:#ffb627; --chip:#3a2e10; --chip-text:#ffd677;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1517; --surface:#162124; --text:#eef3f1; --muted:#9db0ad; --line:#26363a;
+  --accent:#a9b1ff; --accent-soft:#23264d; --gold:#ffb627; --chip:#3a2e10; --chip-text:#ffd677;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.6 var(--body)}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--accent)}
+.wrap{max-width:52rem;margin:0 auto;padding:0 16px}
+.top{padding:20px 0 4px;font-size:14px}
+.top a{text-decoration:none;font-weight:600}
+.title{display:flex;align-items:center;gap:14px;margin:12px 0 6px}
+.title img{width:64px;height:64px;flex:none}
+.title h1{margin:0}
+figure{margin:16px 0}
+figure img{border-radius:14px;border:1px solid var(--line)}
+figcaption{color:var(--muted);font-size:14px;margin-top:6px}
+.hero{padding:16px 0 8px}
+.chip{display:inline-block;font:600 12px/1 var(--body);letter-spacing:.04em;padding:6px 10px;border-radius:99px;background:var(--chip);color:var(--chip-text)}
+h1{font:700 clamp(30px,6vw,42px)/1.15 var(--head);margin:12px 0 6px;text-wrap:balance}
+.kind{color:var(--muted);margin:0 0 12px}
+.lead{font-size:18px;margin:0 0 16px;max-width:40rem}
+.banner{border-radius:18px;margin:8px 0 18px;border:1px solid var(--line)}
+.local{border-left:3px solid var(--accent);padding:2px 0 2px 12px;margin:0 0 18px}
+.local p{margin:2px 0}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 8px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:12px;font:600 15px/1 var(--body);text-decoration:none;border:1.5px solid var(--accent);color:var(--accent);min-height:44px}
+.btn.main{background:var(--accent);color:var(--bg)}
+.btn svg{width:18px;height:18px}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+section{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin:16px 0}
+h2{font:700 21px/1.25 var(--head);margin:0 0 8px}
+section ul{margin:0;padding-left:1.15em}
+section li{margin:4px 0}
+.note{color:var(--muted);font-size:15px;margin:10px 0 0}
+.grid{display:grid;gap:16px}
+@media (min-width:760px){.grid{grid-template-columns:1fr 1fr}.grid section{margin:0}}
+footer{padding:28px 0 40px;text-align:center;color:var(--muted);font-size:14px}
+footer a{color:var(--muted)}
+.title img{border-radius:15px}
+.shots{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 12px}
+.shots img{flex:0 0 auto;width:200px;border-radius:14px;border:1px solid var(--line);scroll-snap-align:start}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top"><a href="../">← Urja Infotech</a></nav>
+
+  <header class="hero">
+    <span class="chip">Launching soon</span>
+    <div class="title"><img src="icon.png" alt="Mera Toolbox app icon" width="64" height="64"><h1>Mera Toolbox</h1></div>
+    <p class="kind">Tools · For homes, students and small shops</p>
+    <p class="lead">27 everyday tools and a full billing app in one: calculator, EMI, GST, land converter, document scanner, PDF, QR, voice recorder and more. Works offline, no ads, no login.</p>
+    <img class="banner" src="banner.jpg" alt="Mera Toolbox: 27 useful tools and Bill Book, works offline, no ads" width="1024" height="500">
+    <div class="local">
+      <p lang="gu">રોજના કામના 27 ટૂલ અને બિલ બુક, એક જ એપમાં. ઇન્ટરનેટ વગર ચાલે, કોઈ જાહેરાત નહીં.</p>
+      <p lang="hi">रोज़ के काम के 27 टूल और बिल बुक, एक ही ऐप में। बिना इंटरनेट चलता है, कोई विज्ञापन नहीं।</p>
+    </div>
+    <div class="btns">
+      <!-- PLAY: when live, change both chips to "Available on Google Play" and replace the Join testers button with <a class="btn main" href="https://play.google.com/store/apps/details?id=com.urjainfotech.meratoolbox&amp;referrer=utm_source%3Dwebsite">Get it on Google Play</a> -->
+      <a class="btn main" href="mailto:urjainfotech3@gmail.com?subject=Mera%20Toolbox%20tester"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg>Join testers</a>
+      <a class="btn" href="privacy.html">Privacy policy</a>
+    </div>
+    <p class="note">Testers: email us from your Google Play account and we will add you to the test.</p>
+  </header>
+
+  <div class="shots" aria-label="Mera Toolbox screenshots">
+    <img src="images/s1-home.jpg" alt="Home screen with all the tools" width="540" height="1080" loading="lazy">
+    <img src="images/s2-emi.jpg" alt="EMI calculator with total interest" width="540" height="1080" loading="lazy">
+    <img src="images/s3-calc.jpg" alt="Calculator with Indian commas" width="540" height="1080" loading="lazy">
+    <img src="images/s7-gst.jpg" alt="GST calculator in Hindi" width="540" height="1080" loading="lazy">
+    <img src="images/s5-land.jpg" alt="Bigha to square feet in Gujarati" width="540" height="1080" loading="lazy">
+    <img src="images/s4-list.jpg" alt="Shopping list with prices in Gujarati" width="540" height="1080" loading="lazy">
+    <img src="images/s6-qr.jpg" alt="Wi-Fi QR code maker" width="540" height="1080" loading="lazy">
+  </div>
+
+  <div class="grid" style="margin-top:16px">
+    <section>
+      <h2>Money and calculators</h2>
+      <ul>
+        <li><strong>Calculator</strong> with Indian commas, history, memory and % keys</li>
+        <li><strong>EMI:</strong> find the EMI, loan amount, time or rate, with prepayment and a month-by-month table</li>
+        <li><strong>Interest</strong> and <strong>SIP, FD and RD</strong></li>
+        <li><strong>Percentage</strong>, <strong>BMI</strong>, and <strong>Fuel and Mileage</strong></li>
+        <li>Save a loan or deposit under a name and open it later</li>
+      </ul>
+    </section>
+    <section>
+      <h2>For shops</h2>
+      <ul>
+        <li><strong>Bill Book:</strong> bills, customers, udhaar, GST, returns and reports</li>
+        <li><strong>GST</strong> add or remove, with CGST, SGST and IGST</li>
+        <li><strong>Discount</strong>, <strong>Profit and Margin</strong>, and <strong>Which is Cheaper?</strong></li>
+        <li><strong>Split Bill</strong> and <strong>Number to Words</strong> in 3 languages</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Documents, photos and voice</h2>
+      <ul>
+        <li><strong>Document scanner</strong> with corner adjustment and clean black and white</li>
+        <li><strong>Photo to PDF</strong> in A4, Letter or photo size</li>
+        <li><strong>QR maker</strong> for UPI, Wi-Fi, WhatsApp, contact, phone, email and text</li>
+        <li><strong>Voice recorder</strong> that keeps recording when the screen is off</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Everyday help</h2>
+      <ul>
+        <li><strong>Land converter</strong> with bigha sizes for different states, or your own size</li>
+        <li><strong>Unit converter</strong>, and <strong>Age and Dates</strong> with working days</li>
+        <li><strong>Notes</strong>, <strong>shopping list</strong> with prices, and <strong>timer</strong></li>
+        <li><strong>Tap counter</strong> for mala and jaap, <strong>text tools</strong>, <strong>password maker</strong>, and dice and coin</li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="grid" style="margin-top:16px">
+    <section>
+      <h2>Simple and private</h2>
+      <ul>
+        <li>Works without internet: the app does not even ask for internet permission</li>
+        <li>No ads, no account and no login</li>
+        <li>Your bills, notes and lists are kept on your phone</li>
+        <li>English, Hindi and Gujarati, with light and dark look</li>
+        <li>Android 10 or newer</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Permissions</h2>
+      <ul>
+        <li><strong>Microphone:</strong> only when you start a recording</li>
+        <li><strong>Notifications:</strong> to show that recording is on, and when a timer ends</li>
+        <li><strong>Alarms:</strong> so that a timer rings on time</li>
+        <li><strong>Vibration:</strong> for the counter and timer</li>
+      </ul>
+      <p class="note">Full details are in the <a href="privacy.html">privacy policy</a>.</p>
+    </section>
+  </div>
+
+  <footer>
+    <p>Questions or ideas? <a href="mailto:urjainfotech3@gmail.com">urjainfotech3@gmail.com</a></p>
+    <p>© 2026 Urja Infotech · Kachchh, Gujarat, India · <a href="../">All our apps</a></p>
+    <p>Google Play is a trademark of Google LLC. Results are for general information; check important figures with your bank or accountant.</p>
+  </footer>
+</div>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a43e99d96c0543bb9a76567e6b6e359e"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
