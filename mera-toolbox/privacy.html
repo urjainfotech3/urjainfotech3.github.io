@@ -7,101 +7,149 @@
 <meta name="description" content="Privacy policy for the Mera Toolbox Android app by Urja Infotech.">
 <link rel="canonical" href="https://urjainfotech3.github.io/mera-toolbox/privacy.html">
 <link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Noto+Sans:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Gujarati:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#ffffff;--text:#16202b;--muted:#5a6573;--line:#e2ded2;--accent:#3b3fc4;--soft:#f3f6f8;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1517;--text:#eef3f1;--muted:#9db0ad;--line:#26363a;--accent:#a9b1ff;--soft:#162124;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0e1517;--text:#eef3f1;--muted:#9db0ad;--line:#26363a;--accent:#a9b1ff;--soft:#162124;color-scheme:dark}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
-.wrap{max-width:44rem;margin:0 auto;padding:24px 16px 48px}
-a{color:var(--accent)}
-h1{font-size:30px;line-height:1.2;margin:8px 0 4px}
-h2{font-size:20px;margin:28px 0 6px}
-.meta{color:var(--muted);margin:0 0 18px}
-.short{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
-.short h2{margin-top:0}
-ul{padding-left:1.2em}
-li{margin:4px 0}
-footer{margin-top:36px;color:var(--muted);font-size:14px}
+:root{--bg:#eef2ff;--bg2:#fdf6ea;--surface:#fff;--text:#16202b;--muted:#56617a;--line:#e6c777;--lip:#dccb9f;--accent:#3340c0;--soft:#e8ebff;--gold:#f2c14e;--chip:#fff4d6;--chip-text:#7a4f00;--on:#fff;
+--head:"Poppins","Noto Sans Gujarati","Noto Sans Devanagari",system-ui,sans-serif;--body:"Noto Sans","Noto Sans Gujarati","Noto Sans Devanagari",system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0c1220;--bg2:#17130f;--surface:#18212f;--text:#eef2fb;--muted:#a5b0c8;--line:#6d5a2c;--lip:#3a3019;--accent:#aab4ff;--soft:#262f55;--chip:#3a2e10;--chip-text:#ffd677;--on:#10162c;color-scheme:dark}}
+*{box-sizing:border-box}html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;background:linear-gradient(180deg,var(--bg),var(--bg2));color:var(--text);font:400 16.5px/1.65 var(--body)}
+img{display:block;max-width:100%;height:auto}a{color:var(--accent)}
+.wrap{max-width:54rem;margin:0 auto;padding:0 16px}
+.top{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:2px solid var(--gold);box-shadow:0 3px 12px rgba(20,30,70,.12)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:58px;flex-wrap:wrap;padding-top:7px;padding-bottom:7px}
+.top a{text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.lang{display:flex;gap:3px;padding:3px;border:1.5px solid var(--line);border-radius:13px;background:var(--soft)}
+.lang button{border:0;background:transparent;color:var(--text);font:600 14px/1.3 var(--body);padding:8px 10px;min-height:38px;border-radius:10px;cursor:pointer}
+.lang button[aria-pressed=true]{background:linear-gradient(180deg,#5b7cf2,#3340c0);color:#fff;box-shadow:0 2px 4px rgba(20,30,90,.35)}
+.lang button:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.chip{display:inline-block;font:600 13px/1.2 var(--body);padding:7px 12px;border-radius:99px;background:var(--chip);color:var(--chip-text);margin-top:20px}
+.title{display:flex;align-items:center;gap:14px;margin:12px 0 4px}.title img{width:64px;height:64px;border-radius:15px;flex:none}
+h1{font:700 clamp(27px,6.6vw,42px)/1.2 var(--head);margin:0}
+h2{font:700 20px/1.35 var(--head);margin:0 0 8px}
+.kind,.meta{color:var(--muted);margin:0 0 12px}.lead{font-size:18px;margin:0 0 16px}
+.banner{width:100%;border-radius:18px;border:2px solid var(--gold);box-shadow:0 8px 20px rgba(30,40,110,.18);margin:0 0 18px}
+.btns{display:flex;flex-wrap:wrap;gap:11px;margin:0 0 10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;min-height:48px;border-radius:14px;font:600 16px/1.3 var(--body);text-decoration:none;border:1.5px solid var(--line);background:var(--surface);color:var(--accent);box-shadow:0 3px 0 var(--lip)}
+.btn.main{background:linear-gradient(180deg,#6d8bf7,#3b52d4 55%,#2f3fb5);border-color:var(--gold);color:#fff;box-shadow:0 4px 0 #1f2a80}
+.btn svg{width:19px;height:19px}
+.note{color:var(--muted);font-size:15px;margin:8px 0 0}
+.shots{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 2px 16px}
+.shots img{flex:0 0 auto;width:200px;border-radius:16px;border:1.5px solid var(--line);scroll-snap-align:start}
+.grid{display:grid;gap:16px;margin:8px 0 16px}@media (min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+section{background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 3px 0 var(--lip),0 8px 16px rgba(30,40,100,.08);min-width:0}
+section h2{display:flex;align-items:center;gap:11px}
+.ic{flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:22px;line-height:1;background:var(--soft);border:1px solid var(--line)}
+section p{margin:0 0 10px}section p:last-child,section ul:last-child{margin-bottom:0}
+section ul{margin:0 0 10px;padding-left:1.15em}section li{margin:5px 0}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin:0 0 18px}@media (min-width:640px){.tiles{grid-template-columns:repeat(4,1fr)}}
+.tile{text-align:center;border:1.5px solid var(--line);border-radius:18px;padding:14px 8px;background:var(--surface);box-shadow:0 3px 0 var(--lip);font-weight:600;line-height:1.35}
+.tile i{display:block;font-style:normal;font-size:30px;line-height:1.2;margin-bottom:5px}
+footer{padding:20px 0 40px;text-align:center;color:var(--muted);font-size:14.5px}footer a{color:var(--muted)}
 </style>
 </head>
 <body>
+<nav class="top"><div class="wrap"><a data-k="t0" href="./" data-keep>← Mera Toolbox</a><div class="lang" role="group" aria-label="Language"><button type="button" data-l="en" lang="en" aria-pressed="true">English</button><button type="button" data-l="hi" lang="hi" aria-pressed="false">हिन्दी</button><button type="button" data-l="gu" lang="gu" aria-pressed="false">ગુજરાતી</button></div></div></nav>
 <div class="wrap">
-  <p><a href="./">← Mera Toolbox</a></p>
-  <h1>Mera Toolbox Privacy Policy</h1>
-  <p class="meta">Last updated: 22 December 2026 · App: com.urjainfotech.meratoolbox</p>
+  <img class="banner" style="margin-top:18px" src="banner.jpg" alt="Mera Toolbox" width="1024" height="500">
+  <h1 data-k="t1">Privacy Policy</h1>
+  <p class="meta"><strong>Mera Toolbox</strong> (com.urjainfotech.meratoolbox) · <span data-k="t2">Developer: Urja Infotech, an independent developer in Kachchh, Gujarat, India</span> · <a href="mailto:urjainfotech3@gmail.com">urjainfotech3@gmail.com</a> · <span data-k="t3">Last updated: 22 December 2026</span></p>
 
-  <div class="short">
-    <h2>In short</h2>
-    <ul>
-      <li>The app does not use the internet. We do not collect or see your data.</li>
-      <li>Bills, notes, lists and calculations are kept on your phone.</li>
-      <li>The microphone is used only when you start a recording.</li>
-      <li>Files leave your phone only when you share them.</li>
-      <li>No ads, no account and no login.</li>
-    </ul>
-    <p lang="gu">આ એપ ઇન્ટરનેટ વાપરતી નથી. તમારો ડેટા તમારા ફોનમાં રહે છે; અમે તેને જોઈ કે લઈ શકતા નથી. માઇક્રોફોન ફક્ત તમે રેકોર્ડિંગ શરૂ કરો ત્યારે જ વપરાય છે.</p>
-    <p lang="hi">यह ऐप इंटरनेट इस्तेमाल नहीं करता। आपका डेटा आपके फ़ोन में रहता है; हम उसे न देख सकते हैं, न लेते हैं। माइक्रोफ़ोन सिर्फ़ तब चलता है जब आप रिकॉर्डिंग शुरू करते हैं।</p>
+  <div class="tiles">
+    <div class="tile"><i aria-hidden="true">📴</i><span data-k="t4">No internet used</span></div>
+    <div class="tile"><i aria-hidden="true">📱</i><span data-k="t5">Data on your phone</span></div>
+    <div class="tile"><i aria-hidden="true">🚫</i><span data-k="t6">No ads</span></div>
+    <div class="tile"><i aria-hidden="true">🔓</i><span data-k="t7">No account or login</span></div>
   </div>
 
-  <h2>1. Who we are</h2>
-  <p>Mera Toolbox is made by Urja Infotech, an independent developer in Kachchh, Gujarat, India. You can reach us at <a href="mailto:urjainfotech3@gmail.com">urjainfotech3@gmail.com</a>.</p>
+  <div class="grid" style="grid-template-columns:minmax(0,1fr)">
+  <section>
+    <h2><span class="ic" aria-hidden="true">🔒</span><span data-k="t10">What we collect</span></h2>
+    <p data-k="t8"><strong>Nothing.</strong> We do not collect any information from the app. Mera Toolbox does not have internet permission, so it cannot send your data to us or to anyone else.</p>
+    <p data-k="t9">The app shows no ads, has no account or login, and contains no analytics or tracking code.</p>
+  </section>
+  <section>
+    <h2><span class="ic" aria-hidden="true">📱</span><span data-k="t16">What stays on your phone</span></h2>
+    <p data-k="t11">What you type or create is kept only so that the app can show it to you again:</p>
+    <ul>
+      <li data-k="t12"><strong>Bill Book:</strong> your shop details, customers' names and phone numbers, bills, payments and products</li>
+      <li data-k="t13"><strong>Tools:</strong> notes, shopping lists, counters, calculator history, saved calculations and your settings</li>
+      <li data-k="t14"><strong>Files you make:</strong> recordings in Music/MeraToolbox, PDFs and pictures in Download/MeraToolbox, and bills you share or save in Download/BillBook and Pictures/BillBook</li>
+    </ul>
+    <p data-k="t15">If you keep other people's details in Bill Book, such as customers' phone numbers, please keep your phone locked and share them with care.</p>
+  </section>
+  <section>
+    <h2><span class="ic" aria-hidden="true">🎤</span><span data-k="t19">Microphone</span></h2>
+    <p data-k="t17">The microphone is used only by the voice recorder, and only after you tap the record button. Recording can go on when the screen is off or you use another app; a notification is shown the whole time.</p>
+    <p data-k="t18">Recordings are saved on your phone and are never uploaded by the app.</p>
+  </section>
+  <section>
+    <h2><span class="ic" aria-hidden="true">📷</span><span data-k="t22">Photos and camera</span></h2>
+    <p data-k="t20">The scanner, Photo to PDF and Bill Book use only the photos you choose, or a new photo you take with your phone's camera app. A new photo is saved in Pictures/BillBook.</p>
+    <p data-k="t21">The app does not ask for camera, contacts, location or storage permission.</p>
+  </section>
+  <section>
+    <h2><span class="ic" aria-hidden="true">🔔</span><span data-k="t27">Other permissions</span></h2>
+    <ul>
+      <li data-k="t23"><strong>Notifications:</strong> to show that a recording is on and that a timer has finished</li>
+      <li data-k="t24"><strong>Alarms:</strong> so that a timer rings on time, even when the app is closed</li>
+      <li data-k="t25"><strong>Foreground service:</strong> so that a recording is not cut when the screen turns off</li>
+      <li data-k="t26"><strong>Vibration:</strong> for the counter and timer</li>
+    </ul>
+  </section>
+  <section>
+    <h2><span class="ic" aria-hidden="true">☁️</span><span data-k="t29">Backup</span></h2>
+    <p data-k="t28">If backup is turned on in your phone's settings, Android may keep a copy of the app's data in your own Google account, so that it can be restored on a new phone. Android does this under <a href="https://policies.google.com/privacy" rel="noopener">Google's privacy policy</a>. We cannot see that copy. You can turn backup off in your phone's settings.</p>
+  </section>
+  <section>
+    <h2><span class="ic" aria-hidden="true">📤</span><span data-k="t32">Sharing and links</span></h2>
+    <p data-k="t30">Bills, PDFs, pictures, recordings and text leave your phone only when you choose to share, print or save them somewhere else. The app you share with, such as WhatsApp or Gmail, then handles them under its own policy.</p>
+    <p data-k="t31">Links to our other apps open Google Play, and may tell Google Play that you came from Mera Toolbox. If you send us feedback by email, we see your email address and message, and use them only to reply and improve the app.</p>
+  </section>
+  <section>
+    <h2><span class="ic" aria-hidden="true">👨‍👩‍👧</span><span data-k="t34">Children</span></h2>
+    <p data-k="t33">Mera Toolbox is a general tools app for adults and families. It is not directed at children and does not collect data from anyone.</p>
+  </section>
+  <section>
+    <h2><span class="ic" aria-hidden="true">🗑️</span><span data-k="t36">Deleting your data</span></h2>
+    <p data-k="t35">You can delete bills, notes, lists and recordings inside the app at any time. Uninstalling the app removes the data kept inside it. Recordings, PDFs and photos saved in your phone's folders stay until you delete them.</p>
+  </section>
+  <section>
+    <h2><span class="ic" aria-hidden="true">🌐</span><span data-k="t38">This website</span></h2>
+    <p data-k="t37">This website (urjainfotech3.github.io) uses Cloudflare Web Analytics to count page visits and see which links bring visitors. It does not use cookies, does not store anything on your device and does not identify individual visitors. The Mera Toolbox app does not use it.</p>
+  </section>
+  <section>
+    <h2><span class="ic" aria-hidden="true">✉️</span><span data-k="t42">Changes and contact</span></h2>
+    <p data-k="t39">If we change this policy, for example because a new feature needs it, we will update this page and the date at the top.</p>
+    <p data-k="t40">Questions about privacy? Email <a href="mailto:urjainfotech3@gmail.com">urjainfotech3@gmail.com</a>.</p>
+    <p data-k="t41" class="note">If a translation differs, the English version applies.</p>
+  </section>
+  </div>
 
-  <h2>2. Information we collect</h2>
-  <p>We do not collect any information from the app. Mera Toolbox does not have internet permission, so it cannot send your data to us or to anyone else.</p>
-
-  <h2>3. Information kept on your phone</h2>
-  <p>What you type or create is kept only so that the app can show it to you again:</p>
-  <ul>
-    <li><strong>Bill Book:</strong> your shop details, customers' names and phone numbers, bills, payments and products.</li>
-    <li><strong>Tools:</strong> notes, shopping lists, counters, calculator history, saved calculations and your settings.</li>
-    <li><strong>Files you make:</strong> recordings in Music/MeraToolbox, PDFs and pictures in Download/MeraToolbox, and bills you share or save in Download/BillBook and Pictures/BillBook. If you take a new photo from inside the app, your phone's camera app saves it in Pictures/BillBook.</li>
-  </ul>
-  <p>If you keep other people's details in Bill Book, such as customers' phone numbers, please keep your phone locked and share them with care.</p>
-
-  <h2>4. Microphone</h2>
-  <p>The microphone is used only by the voice recorder, and only after you tap the record button. Recording can go on when the screen is off or you use another app; a notification is shown the whole time. Recordings are saved on your phone and are never uploaded by the app.</p>
-
-  <h2>5. Photos and camera</h2>
-  <p>The scanner, Photo to PDF and Bill Book use only the photos you choose, or a new photo you take with your phone's camera app. Mera Toolbox does not ask for camera, contacts, location or storage permission.</p>
-
-  <h2>6. Other permissions</h2>
-  <ul>
-    <li><strong>Notifications:</strong> to show that a recording is on and that a timer has finished.</li>
-    <li><strong>Alarms:</strong> so that a timer rings on time, even when the app is closed.</li>
-    <li><strong>Foreground service:</strong> so that a recording is not cut when the screen turns off.</li>
-    <li><strong>Vibration:</strong> for the counter and timer.</li>
-  </ul>
-
-  <h2>7. Backup</h2>
-  <p>If backup is turned on in your phone's settings, Android may keep a copy of the app's data in your own Google account, so that it can be restored on a new phone. This is done by Android under <a href="https://policies.google.com/privacy" rel="noopener">Google's privacy policy</a>. We cannot see that copy. You can turn backup off in your phone's settings.</p>
-
-  <h2>8. When you share something</h2>
-  <p>Bills, PDFs, pictures, recordings and text leave your phone only when you choose to share, print or save them somewhere else. The app you share with, such as WhatsApp or Gmail, then handles them under its own policy.</p>
-
-  <h2>9. Links</h2>
-  <p>Links to our other apps open Google Play, and may tell Google Play that you came from Mera Toolbox. Links to this website open in your browser. If you send us feedback by email, we see your email address and message, and use them only to reply and improve the app.</p>
-
-  <h2>10. No ads, no account, no tracking</h2>
-  <p>Mera Toolbox shows no ads, has no account or login, and contains no analytics or tracking code.</p>
-
-  <h2>11. Children</h2>
-  <p>Mera Toolbox is a general tools app for adults and families. It is not directed at children and does not collect data from anyone.</p>
-
-  <h2>12. Deleting your data</h2>
-  <p>You can delete bills, notes, lists and recordings inside the app at any time. Uninstalling the app removes the data kept inside it. Recordings, PDFs and photos saved in your phone's folders stay until you delete them.</p>
-
-  <h2>13. This website</h2>
-  <p>This website (urjainfotech3.github.io) uses Cloudflare Web Analytics to count page visits and see which links bring visitors. It does not use cookies, does not store anything on your device and does not identify individual visitors. The Mera Toolbox app does not use it.</p>
-
-  <h2>14. Changes to this policy</h2>
-  <p>If we change this policy, for example because a new feature needs it, we will update this page and the "Last updated" date above.</p>
-
-  <h2>15. Contact</h2>
-  <p>Questions about privacy? Email <a href="mailto:urjainfotech3@gmail.com">urjainfotech3@gmail.com</a>.</p>
-
+  <div class="btns"><a data-k="t43" class="btn main" href="./" data-keep>App details</a><a class="btn" href="../">Urja Infotech</a></div>
   <footer>© 2026 Urja Infotech · Kachchh, Gujarat, India</footer>
 </div>
+<script>
+/* language bar: the choice travels in the link (?lang=), nothing is stored on the visitor's device */
+(function () {
+  var T = {"hi": {"t0": "← मेरा टूलबॉक्स", "t1": "प्राइवेसी पॉलिसी", "t2": "डेवलपर: Urja Infotech, कच्छ, गुजरात, भारत का स्वतंत्र डेवलपर", "t3": "आख़िरी अपडेट: 22 दिसंबर 2026", "t4": "इंटरनेट इस्तेमाल नहीं", "t5": "डेटा आपके फ़ोन में", "t6": "कोई विज्ञापन नहीं", "t7": "अकाउंट या लॉगिन नहीं", "t8": "<strong>कुछ नहीं।<\/strong> हम ऐप से कोई जानकारी नहीं लेते। मेरा टूलबॉक्स के पास इंटरनेट की अनुमति नहीं है, इसलिए यह आपका डेटा हमें या किसी और को भेज ही नहीं सकता।", "t9": "ऐप में कोई विज्ञापन, अकाउंट या लॉगिन नहीं है, और कोई एनालिटिक्स या ट्रैकिंग कोड नहीं है।", "t10": "हम क्या लेते हैं", "t11": "आप जो लिखते या बनाते हैं, वह सिर्फ़ इसलिए रखा जाता है ताकि ऐप आपको दोबारा दिखा सके:", "t12": "<strong>बिल बुक:<\/strong> दुकान की जानकारी, ग्राहकों के नाम और फ़ोन नंबर, बिल, भुगतान और सामान", "t13": "<strong>टूल्स:<\/strong> नोट्स, ख़रीदारी सूची, काउंटर, कैलकुलेटर का इतिहास, सेव किए हिसाब और सेटिंग", "t14": "<strong>आपकी बनाई फ़ाइलें:<\/strong> रिकॉर्डिंग Music/MeraToolbox में, PDF और फोटो Download/MeraToolbox में, और शेयर या सेव किए बिल Download/BillBook और Pictures/BillBook में", "t15": "अगर बिल बुक में दूसरों की जानकारी रखते हैं, जैसे ग्राहकों के फ़ोन नंबर, तो फ़ोन लॉक रखें और उसे सोच-समझकर शेयर करें।", "t16": "आपके फ़ोन में क्या रहता है", "t17": "माइक्रोफ़ोन सिर्फ़ वॉइस रिकॉर्डर इस्तेमाल करता है, और वह भी आपके रिकॉर्ड बटन दबाने के बाद। स्क्रीन बंद होने पर या दूसरा ऐप चलाते समय भी रिकॉर्डिंग चल सकती है; पूरे समय नोटिफ़िकेशन दिखता है।", "t18": "रिकॉर्डिंग आपके फ़ोन में सेव होती है, ऐप उसे कभी अपलोड नहीं करता।", "t19": "माइक्रोफ़ोन", "t20": "स्कैनर, फोटो से PDF और बिल बुक सिर्फ़ वही फोटो लेते हैं जो आप चुनते हैं, या जो आप फ़ोन के कैमरा ऐप से नया खींचते हैं। नया फोटो Pictures/BillBook में सेव होता है।", "t21": "ऐप कैमरा, संपर्क, लोकेशन या स्टोरेज की अनुमति नहीं माँगता।", "t22": "फोटो और कैमरा", "t23": "<strong>नोटिफ़िकेशन:<\/strong> रिकॉर्डिंग चालू है और टाइमर पूरा हुआ, यह बताने के लिए", "t24": "<strong>अलार्म:<\/strong> ताकि ऐप बंद होने पर भी टाइमर समय पर बजे", "t25": "<strong>फ़ोरग्राउंड सर्विस:<\/strong> ताकि स्क्रीन बंद होने पर रिकॉर्डिंग न रुके", "t26": "<strong>वाइब्रेशन:<\/strong> काउंटर और टाइमर के लिए", "t27": "अन्य अनुमतियाँ", "t28": "अगर फ़ोन की सेटिंग में बैकअप चालू है, तो Android ऐप के डेटा की कॉपी आपके अपने Google अकाउंट में रख सकता है, ताकि नए फ़ोन में वह वापस मिल सके। यह <a href=\"https://policies.google.com/privacy\" rel=\"noopener\">Google की प्राइवेसी पॉलिसी<\/a> के अनुसार होता है। हम वह कॉपी नहीं देख सकते। आप फ़ोन की सेटिंग में बैकअप बंद कर सकते हैं।", "t29": "बैकअप", "t30": "बिल, PDF, फोटो, रिकॉर्डिंग और टेक्स्ट आपके फ़ोन से बाहर तभी जाते हैं जब आप उन्हें शेयर, प्रिंट या कहीं और सेव करते हैं। फिर WhatsApp या Gmail जैसा ऐप उन्हें अपनी पॉलिसी के अनुसार संभालता है।", "t31": "हमारे दूसरे ऐप के लिंक Google Play खोलते हैं, और Google Play को बता सकते हैं कि आप मेरा टूलबॉक्स से आए हैं। अगर आप ईमेल से सुझाव भेजते हैं, तो हमें आपका ईमेल पता और संदेश दिखता है; हम इनका इस्तेमाल सिर्फ़ जवाब देने और ऐप सुधारने के लिए करते हैं।", "t32": "शेयर करना और लिंक", "t33": "मेरा टूलबॉक्स बड़ों और परिवारों के लिए सामान्य टूल्स ऐप है। यह ख़ास बच्चों के लिए नहीं है और किसी का भी डेटा नहीं लेता।", "t34": "बच्चे", "t35": "आप बिल, नोट्स, सूचियाँ और रिकॉर्डिंग ऐप में कभी भी हटा सकते हैं। ऐप अनइंस्टॉल करने पर उसके अंदर रखा डेटा हट जाता है। फ़ोन के फ़ोल्डर में सेव रिकॉर्डिंग, PDF और फोटो तब तक रहते हैं जब तक आप उन्हें न हटाएँ।", "t36": "अपना डेटा हटाना", "t37": "यह वेबसाइट (urjainfotech3.github.io) पेज कितनी बार खुला और लोग किस लिंक से आए, यह गिनने के लिए Cloudflare Web Analytics इस्तेमाल करती है। यह कुकी नहीं लगाती, आपके फ़ोन में कुछ सेव नहीं करती और किसी व्यक्ति को नहीं पहचानती। मेरा टूलबॉक्स ऐप इसे इस्तेमाल नहीं करता।", "t38": "यह वेबसाइट", "t39": "अगर हम यह पॉलिसी बदलते हैं, जैसे किसी नए फ़ीचर के लिए, तो यह पेज और ऊपर की तारीख अपडेट करेंगे।", "t40": "प्राइवेसी के बारे में सवाल? ईमेल करें: <a href=\"mailto:urjainfotech3@gmail.com\">urjainfotech3@gmail.com<\/a>", "t41": "अगर अनुवाद में कोई फ़र्क हो, तो अंग्रेज़ी वाला पाठ मान्य होगा।", "t42": "बदलाव और संपर्क", "t43": "ऐप की जानकारी", "title": "मेरा टूलबॉक्स – प्राइवेसी पॉलिसी"}, "gu": {"t0": "← મારું ટૂલબોક્સ", "t1": "પ્રાઇવસી પોલિસી", "t2": "ડેવલપર: Urja Infotech, કચ્છ, ગુજરાત, ભારતના સ્વતંત્ર ડેવલપર", "t3": "છેલ્લો ફેરફાર: 22 ડિસેમ્બર 2026", "t4": "ઇન્ટરનેટ વપરાતું નથી", "t5": "ડેટા તમારા ફોનમાં", "t6": "કોઈ જાહેરાત નહીં", "t7": "એકાઉન્ટ કે લોગિન નહીં", "t8": "<strong>કંઈ નહીં.<\/strong> અમે એપમાંથી કોઈ માહિતી લેતા નથી. મારું ટૂલબોક્સ પાસે ઇન્ટરનેટની પરવાનગી નથી, એટલે તે તમારો ડેટા અમને કે બીજા કોઈને મોકલી જ શકતી નથી.", "t9": "એપમાં કોઈ જાહેરાત, એકાઉન્ટ કે લોગિન નથી, અને કોઈ એનાલિટિક્સ કે ટ્રેકિંગ કોડ નથી.", "t10": "અમે શું લઈએ છીએ", "t11": "તમે જે લખો કે બનાવો તે ફક્ત એટલા માટે રખાય છે કે એપ તમને ફરી બતાવી શકે:", "t12": "<strong>બિલ બુક:<\/strong> દુકાનની વિગત, ગ્રાહકોનાં નામ અને ફોન નંબર, બિલ, ચુકવણી અને વસ્તુઓ", "t13": "<strong>ટૂલ્સ:<\/strong> નોંધ, ખરીદી યાદી, કાઉન્ટર, કેલ્ક્યુલેટરનો ઇતિહાસ, સેવ કરેલા હિસાબ અને સેટિંગ", "t14": "<strong>તમે બનાવેલી ફાઇલો:<\/strong> રેકોર્ડિંગ Music/MeraToolboxમાં, PDF અને ફોટા Download/MeraToolboxમાં, અને શેર કે સેવ કરેલાં બિલ Download/BillBook અને Pictures/BillBookમાં", "t15": "જો તમે બિલ બુકમાં બીજાની વિગત રાખો, જેમ કે ગ્રાહકોના ફોન નંબર, તો ફોન લોક રાખો અને તે વિગત કાળજીથી શેર કરો.", "t16": "તમારા ફોનમાં શું રહે છે", "t17": "માઇક્રોફોન ફક્ત વૉઇસ રેકોર્ડર વાપરે છે, અને તે પણ તમે રેકોર્ડ બટન દબાવો પછી જ. સ્ક્રીન બંધ હોય કે બીજી એપ ચાલતી હોય તો પણ રેકોર્ડિંગ ચાલી શકે છે; આખો સમય નોટિફિકેશન દેખાય છે.", "t18": "રેકોર્ડિંગ તમારા ફોનમાં સેવ થાય છે, એપ તેને ક્યારેય અપલોડ કરતી નથી.", "t19": "માઇક્રોફોન", "t20": "સ્કેનર, ફોટો ટુ PDF અને બિલ બુક ફક્ત તમે પસંદ કરેલા ફોટા, અથવા ફોનની કેમેરા એપથી પાડેલો નવો ફોટો વાપરે છે. નવો ફોટો Pictures/BillBookમાં સેવ થાય છે.", "t21": "એપ કેમેરા, સંપર્ક, લોકેશન કે સ્ટોરેજની પરવાનગી માગતી નથી.", "t22": "ફોટા અને કેમેરા", "t23": "<strong>નોટિફિકેશન:<\/strong> રેકોર્ડિંગ ચાલુ છે અને ટાઇમર પૂરું થયું તે જણાવવા", "t24": "<strong>એલાર્મ:<\/strong> જેથી એપ બંધ હોય તો પણ ટાઇમર સમયસર વાગે", "t25": "<strong>ફોરગ્રાઉન્ડ સર્વિસ:<\/strong> જેથી સ્ક્રીન બંધ થાય ત્યારે રેકોર્ડિંગ ન અટકે", "t26": "<strong>વાઇબ્રેશન:<\/strong> કાઉન્ટર અને ટાઇમર માટે", "t27": "બીજી પરવાનગીઓ", "t28": "જો ફોનના સેટિંગમાં બેકઅપ ચાલુ હોય, તો Android એપના ડેટાની કૉપિ તમારા પોતાના Google એકાઉન્ટમાં રાખી શકે, જેથી નવા ફોનમાં તે પાછો મળે. આ <a href=\"https://policies.google.com/privacy\" rel=\"noopener\">Googleની પ્રાઇવસી પોલિસી<\/a> પ્રમાણે થાય છે. અમે તે કૉપિ જોઈ શકતા નથી. તમે ફોનના સેટિંગમાં બેકઅપ બંધ કરી શકો.", "t29": "બેકઅપ", "t30": "બિલ, PDF, ફોટા, રેકોર્ડિંગ અને ટેક્સ્ટ તમારા ફોનની બહાર ત્યારે જ જાય છે જ્યારે તમે તેને શેર, પ્રિન્ટ કે બીજે સેવ કરો. પછી WhatsApp કે Gmail જેવી એપ તેને પોતાની પોલિસી પ્રમાણે સંભાળે છે.", "t31": "અમારી બીજી એપ્સની લિંક Google Play ખોલે છે, અને Google Playને જણાવી શકે કે તમે મારું ટૂલબોક્સમાંથી આવ્યા છો. જો તમે ઈમેલથી સૂચન મોકલો, તો અમને તમારું ઈમેલ સરનામું અને સંદેશ દેખાય છે; અમે તેનો ઉપયોગ ફક્ત જવાબ આપવા અને એપ સુધારવા કરીએ છીએ.", "t32": "શેર કરવું અને લિંક", "t33": "મારું ટૂલબોક્સ મોટાઓ અને પરિવારો માટેની સામાન્ય ટૂલ્સ એપ છે. તે ખાસ બાળકો માટે નથી અને કોઈનો પણ ડેટા લેતી નથી.", "t34": "બાળકો", "t35": "તમે બિલ, નોંધ, યાદી અને રેકોર્ડિંગ એપમાં ગમે ત્યારે કાઢી શકો. એપ અનઇન્સ્ટોલ કરવાથી તેની અંદરનો ડેટા નીકળી જાય છે. ફોનના ફોલ્ડરમાં સેવ થયેલાં રેકોર્ડિંગ, PDF અને ફોટા તમે ન કાઢો ત્યાં સુધી રહે છે.", "t36": "તમારો ડેટા કાઢી નાખવો", "t37": "આ વેબસાઇટ (urjainfotech3.github.io) પેજ કેટલી વાર ખૂલ્યું અને લોકો કઈ લિંકથી આવ્યા તે ગણવા Cloudflare Web Analytics વાપરે છે. તે કૂકી વાપરતી નથી, તમારા ફોનમાં કંઈ સેવ કરતી નથી અને કોઈ વ્યક્તિને ઓળખતી નથી. મારું ટૂલબોક્સ એપ તેને વાપરતી નથી.", "t38": "આ વેબસાઇટ", "t39": "જો અમે આ પોલિસી બદલીએ, જેમ કે કોઈ નવી સુવિધા માટે, તો આ પેજ અને ઉપરની તારીખ અપડેટ કરીશું.", "t40": "પ્રાઇવસી વિશે સવાલ? ઈમેલ કરો: <a href=\"mailto:urjainfotech3@gmail.com\">urjainfotech3@gmail.com<\/a>", "t41": "જો અનુવાદમાં કોઈ ફરક હોય, તો અંગ્રેજી લખાણ માન્ય ગણાશે.", "t42": "ફેરફાર અને સંપર્ક", "t43": "એપની વિગત", "title": "મારું ટૂલબોક્સ – પ્રાઇવસી પોલિસી"}}, E = { title: document.title }, els = document.querySelectorAll('[data-k]');
+  els.forEach(function (e) { E[e.getAttribute('data-k')] = e.innerHTML; }); T.en = E;
+  function set(l, push) {
+    document.documentElement.lang = l; document.title = T[l].title;
+    els.forEach(function (e) { e.innerHTML = T[l][e.getAttribute('data-k')]; });
+    document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-l') === l); });
+    document.querySelectorAll('[data-shot]').forEach(function (i) { i.src = 'images/' + (l === 'en' ? '' : l + '-') + i.getAttribute('data-shot') + '.jpg'; });
+    document.querySelectorAll('a[data-keep],[data-keep] a').forEach(function (a) { a.href = a.getAttribute('href').split('?')[0] + '?lang=' + l; });
+    if (push) try { history.replaceState(null, '', location.pathname + '?lang=' + l + location.hash); } catch (e) { /* ignore */ }
+  }
+  var q = (location.search.match(/[?&]lang=(en|hi|gu)\b/) || [])[1], n = (navigator.language || 'en').slice(0, 2).toLowerCase();
+  set(q || (T[n] ? n : 'en'), false);
+  document.querySelectorAll('.lang button').forEach(function (b) { b.onclick = function () { set(b.getAttribute('data-l'), true); }; });
+})();
+</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a43e99d96c0543bb9a76567e6b6e359e"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
